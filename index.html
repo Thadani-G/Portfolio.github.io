@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gourav Thadani — Founder's Office &amp; Business Operations</title>
-<meta name="description" content="Founder's Office and Business Operations. I build the revenue systems startups keep postponing — referral engines, retention architectures and the tooling that runs them.">
+<title>Gourav Thadani · Founder's Office &amp; Business Operations</title>
+<meta name="description" content="Founder's Office and Business Operations. I take on the problems founders don't have time to own: referral engines, retention architectures, governance and the internal tooling that runs them.">
 <meta name="theme-color" content="#08080A">
-<meta property="og:title" content="Gourav Thadani — Founder's Office &amp; Business Operations">
-<meta property="og:description" content="I build the revenue systems startups keep postponing.">
+<meta property="og:title" content="Gourav Thadani · Founder's Office &amp; Business Operations">
+<meta property="og:description" content="I take on the problems founders don't have time to own.">
 <meta property="og:image" content="photo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 @keyframes fl3{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(18%,-14%,0) scale(.88)}}
 @keyframes fl4{0%,100%{transform:translate3d(0,0,0) scale(.95)}50%{transform:translate3d(-14%,-10%,0) scale(1.2)}}
 
-/* heavy blur is expensive on phones — soften it and drop two blobs */
+/* heavy blur is expensive on phones: soften it and drop two blobs */
 @media(max-width:760px){
   .liquid{filter:blur(56px);opacity:.42;inset:-15% -25%}
   .b3,.b4{display:none}
@@ -424,28 +424,54 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
    ROADMAP  (interactive)
    ============================================================ */
 .hint{color:var(--mut-2);font-size:.86em}
-.hint::before{content:'— '}
+.hint::before{content:'· '}
 
-.roadmap{--slot:clamp(210px,25vw,254px);--fill:87.5%;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(10px,1.8vw,22px);margin-bottom:clamp(28px,4vw,44px)}
-.roadmap::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;border-radius:2px;background:var(--line);transform:translateY(-50%)}
-.roadmap::after{content:'';position:absolute;left:0;top:50%;height:2px;width:0;border-radius:2px;background:var(--grad);transform:translateY(-50%);transition:width 1.3s var(--ez);box-shadow:0 0 18px rgba(124,108,255,.5)}
-.roadmap.in::after{width:var(--fill)}
+.roadmap{--slot:clamp(210px,25vw,254px);position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(10px,1.8vw,22px);margin-bottom:clamp(28px,4vw,44px)}
+.rm-rail,.rm-fill{position:absolute;border-radius:2px;z-index:0;pointer-events:none}
+.rm-rail{background:var(--line)}
+.rm-fill{background:var(--grad);box-shadow:0 0 18px rgba(124,108,255,.5);transition:width 1.25s var(--ez),height 1.25s var(--ez)}
 
 .rm-item{display:grid;grid-template-rows:var(--slot) 96px var(--slot);justify-items:center;position:relative}
 .rm-item>.rm-card{grid-row:1;align-self:end}
 .rm-item:nth-child(even)>.rm-card{grid-row:3;align-self:start}
-.rm-item>.rm-badge{grid-row:2;align-self:center}
+.rm-item>.rm-node{grid-row:2;align-self:center}
 
 .rm-badge{
   position:relative;z-index:3;width:58px;height:58px;border-radius:16px;flex:none;padding:0;
   background:var(--bg-2);border:1px solid var(--line-2);cursor:pointer;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
   transition:transform .5s var(--ez),border-color .4s,box-shadow .4s;
-  box-shadow:0 0 0 6px var(--bg);
 }
-.rm-badge b{font-size:17px;font-weight:600;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* --- station node: opaque plate hides the rail, ring carries the flow --- */
+.rm-node{position:relative;width:72px;height:72px;flex:none;display:flex;align-items:center;justify-content:center;z-index:3;transition:transform .5s var(--ez)}
+.rm-node::before{content:'';position:absolute;inset:-5px;border-radius:26px;background:var(--bg);z-index:0}
+.rm-ring{position:absolute;inset:0;width:72px;height:72px;z-index:1;overflow:visible;pointer-events:none}
+.rm-ring rect{fill:none;stroke-width:1.5;stroke-linecap:round;transform-origin:50% 50%;transform:rotate(-90deg)}
+.rm-ring .rk{stroke:var(--line)}
+.rm-item.now .rm-ring .rk{stroke:var(--line-2)}
+.rm-ring .fl{
+  stroke:url(#flowgrad);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;
+  transition:stroke-dashoffset 1.15s var(--ez);
+  filter:drop-shadow(0 0 4px rgba(124,108,255,.55));
+}
+.rm-ring .sp{stroke:#EAF2FF;stroke-width:2.2;stroke-dasharray:9 91;stroke-dashoffset:100;opacity:0;filter:drop-shadow(0 0 5px rgba(180,205,255,.9))}
+/* the rail has reached this station: the pipe fills */
+.rm-item.done .rm-ring .fl{stroke-dashoffset:0}
+/* selected station: a charge keeps travelling round the loop */
+.rm-item.sel .rm-ring .sp{opacity:.95;animation:charge 2.6s linear infinite}
+@keyframes charge{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.rm-badge{z-index:2}
+.rm-item:hover .rm-node{transform:translateY(-3px) scale(1.04)}
+.rm-item.sel .rm-node{transform:translateY(-3px) scale(1.06)}
+@media (prefers-reduced-motion:reduce){
+  .rm-item.sel .rm-ring .sp{animation:none;opacity:0}
+  .rm-ring .fl{transition:none}
+}
+.rm-badge b{display:none;font-size:17px;font-weight:600;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rm-badge.no-logo b{display:block}
 .rm-badge img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
-.rm-item:hover .rm-badge{transform:translateY(-3px) scale(1.06);border-color:#3A3A46}
+.rm-item:hover .rm-badge{border-color:#3A3A46}
 .rm-badge:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
 
 /* stem */
@@ -475,7 +501,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .rm-item.sel .rm-card{opacity:1;transform:translateY(-4px);border-color:rgba(124,108,255,.45);box-shadow:0 16px 44px -26px rgba(124,108,255,.7)}
 .rm-item.sel .rm-card::after{background:linear-gradient(to bottom,rgba(124,108,255,.8),transparent)}
 .rm-item.sel:nth-child(even) .rm-card::after{background:linear-gradient(to top,rgba(124,108,255,.8),transparent)}
-.rm-item.sel .rm-badge{border-color:rgba(139,92,255,.75);box-shadow:0 0 0 6px var(--bg),0 0 0 7px rgba(139,92,255,.5),0 0 26px rgba(139,92,255,.55);transform:translateY(-3px) scale(1.08)}
+.rm-item.sel .rm-badge{border-color:rgba(139,92,255,.55);box-shadow:0 0 22px -4px rgba(139,92,255,.5),inset 0 1px 0 rgba(255,255,255,.16)}
 
 /* --- detail panel --- */
 .rm-detail{position:relative;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));padding:clamp(20px,2.8vw,30px);overflow:hidden}
@@ -496,17 +522,127 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 
 @media(max-width:900px){
   .roadmap{grid-template-columns:1fr;column-gap:0}
-  .roadmap::before{left:28px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:none}
-  .roadmap::after{left:28px;top:0;width:2px;height:0;transform:none;transition:height 1.3s var(--ez)}
-  .roadmap.in::after{width:2px;height:var(--fill)}
-  .rm-item{grid-template-rows:none;grid-template-columns:58px minmax(0,1fr);justify-items:stretch;column-gap:20px;padding-bottom:22px}
-  .rm-item>.rm-badge,.rm-item:nth-child(even)>.rm-badge{grid-column:1;grid-row:1;align-self:start}
+  .rm-item{grid-template-rows:none;grid-template-columns:72px minmax(0,1fr);justify-items:stretch;align-items:center;column-gap:18px;padding-bottom:22px}
+  .rm-item>.rm-node,.rm-item:nth-child(even)>.rm-node{grid-column:1;grid-row:1;align-self:center}
   .rm-item>.rm-card,.rm-item:nth-child(even)>.rm-card{grid-column:2;grid-row:1;align-self:start}
   .rm-item>.rm-card::after,.rm-item:nth-child(even)>.rm-card::after{display:none}
-  /* on a vertical list, dimming three of four cards reads as broken — keep them all legible */
+  /* on a vertical list, dimming three of four cards reads as broken, so keep them all legible */
   .roadmap.ready .rm-item:not(.sel) .rm-card{opacity:1}
   .roadmap.ready .rm-item:not(.sel) .rm-badge{filter:none;opacity:1}
   .rm-item.sel .rm-card{transform:none}
+}
+
+
+/* ============================================================
+   PARTICLES · FLOATING META · CURSOR · GRID
+   ============================================================ */
+.particles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.particles .p{
+  position:absolute;border-radius:50%;
+  animation-name:drift;animation-timing-function:ease-in-out;animation-iteration-count:infinite;
+  will-change:transform,opacity;
+}
+.particles .p.r{animation-name:rise;animation-timing-function:linear}
+@keyframes drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  25%{transform:translate3d(16px,-30px,0) scale(1.12)}
+  50%{transform:translate3d(-12px,-54px,0) scale(.88)}
+  75%{transform:translate3d(-24px,-24px,0) scale(1.06)}
+}
+@keyframes rise{
+  0%{transform:translate3d(0,20px,0) scale(.5);opacity:0}
+  14%{opacity:.9}
+  82%{opacity:.75}
+  100%{transform:translate3d(26px,-190px,0) scale(1.04);opacity:0}
+}
+
+/* floating detail chips around the portrait */
+.float-meta{position:absolute;inset:0;z-index:3;pointer-events:none}
+.fm{
+  position:absolute;white-space:nowrap;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--tx-2);
+  padding:8px 14px;border-radius:999px;
+  background:rgba(14,14,19,.55);border:1px solid rgba(255,255,255,.11);
+  backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+  box-shadow:0 8px 30px -14px rgba(0,0,0,.9);
+  animation:bob 9s ease-in-out infinite;
+}
+.fm::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--violet);margin-right:9px;vertical-align:1.5px;box-shadow:0 0 8px var(--violet)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.fm1{top:17%;right:8%;animation-delay:-1s}
+.fm3{top:68%;right:5%;animation-delay:-4.5s}
+.hero-meta{display:none}
+@media(max-width:1040px){
+  .float-meta{display:none}
+  /* chips + button centre as one group; headline and sub stay left */
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;justify-content:center}
+  .hero-meta .fm{position:static;animation:none}
+  .hero-cta{justify-content:center}
+}
+
+
+/* slow panning grid behind the Lab */
+.lab::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:58px 58px;
+  -webkit-mask-image:radial-gradient(ellipse 74% 62% at 50% 42%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(ellipse 74% 62% at 50% 42%,#000 0%,transparent 76%);
+  animation:pan 46s linear infinite;
+}
+@keyframes pan{to{background-position:58px 58px,58px 58px}}
+
+@media(max-width:760px){
+  .particles .p:nth-child(even){display:none}
+  .lab::before{animation:none;opacity:.3}
+}
+@media (prefers-reduced-motion:reduce){
+  .particles .p,.fm,.lab::before{animation:none!important}
+  .liquid{transform:none!important}
+}
+
+
+/* ============================================================
+   LIQUID GLASS SURFACES
+   Translucent panels that refract the drifting blobs behind them.
+   Depth comes from a specular top rim + inner shadow, not from glow.
+   ============================================================ */
+.pillar,.rm-card,.rm-detail,.results,.demo,.tile,.rm-badge,.btn.ghost,.rm-site,.init-list,.wk button{
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+}
+/* specular rim: bright hairline along the top, fading around the sides */
+.pillar::after,.rm-card::before,.rm-detail::after,.results::after,.demo::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.012) 22%,transparent 46%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.28);
+}
+.pillar{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014))}
+.rm-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014))}
+.rm-detail{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));position:relative}
+.results{background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.01));position:relative}
+.demo{background:linear-gradient(180deg,rgba(255,255,255,.036),rgba(255,255,255,.009));position:relative}
+.tile{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.rm-badge{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.btn.ghost:hover{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+.rm-site{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.wk button{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.nav.stuck{
+  background:rgba(8,8,10,.55);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.055),0 1px 30px -12px rgba(0,0,0,.8);
+}
+/* keep real content above the rim overlay */
+.pillar>*,.rm-card>*,.rm-detail>*,.results>*,.demo>*{position:relative;z-index:2}
+/* the roadmap's selected card keeps its violet edge on top of the glass rim */
+.rm-item.sel .rm-card{border-color:rgba(124,108,255,.5)}
+
+@media(max-width:760px){
+  /* backdrop-filter is costly on phones; drop it and lean on solid tints */
+  .pillar,.rm-card,.rm-detail,.results,.demo,.tile,.rm-badge,.btn.ghost,.rm-site,.init-list,.wk button{
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
 }
 
 /* ============================================================
@@ -518,22 +654,22 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   width:min(520px,78vw);opacity:.05;z-index:1;pointer-events:none;filter:blur(.3px);
 }
 .cta-in{max-width:660px;margin:0 auto;position:relative;z-index:2}
-.cta h2{margin:18px 0 20px;font-size:clamp(30px,4.8vw,52px)}
+.cta h2{margin:18px 0 22px;line-height:1.08;font-size:clamp(30px,4.8vw,52px)}
 .cta .eyebrow{justify-content:center}
 .cta p{color:var(--mut);font-size:clamp(15.5px,1.8vw,18px);line-height:1.6;margin-bottom:36px;max-width:46ch;margin-left:auto;margin-right:auto}
 .cta-alt{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 .cta-alt a{color:var(--mut);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
 .cta-alt a:hover{color:var(--tx)}
 
-footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(56px,8vw,90px) 0 34px;background:var(--bg-2)}
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(44px,6vw,68px) 0 32px;background:var(--bg-2)}
 .foot-liquid{opacity:.2}
 .foot-logo{
-  width:min(320px,62vw);height:auto;margin:0 auto clamp(34px,5vw,50px);position:relative;z-index:2;
-  filter:drop-shadow(0 0 46px rgba(139,92,255,.28));animation:breathe 7s ease-in-out infinite;
+  width:min(168px,38vw);height:auto;margin:0 auto clamp(26px,3.6vw,36px);position:relative;z-index:2;
+  filter:drop-shadow(0 0 30px rgba(139,92,255,.24));animation:breathe 7s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.018)}}
 .foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--mut-2);padding-top:26px;border-top:1px solid var(--line)}
-.foot .mono{font-size:10px;letter-spacing:.1em}
+.foot .sign{font-size:12.5px;color:var(--mut);letter-spacing:-.005em;font-style:italic;opacity:.85}
 
 /* scroll progress */
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--grad);box-shadow:0 0 12px rgba(124,108,255,.6);pointer-events:none}
@@ -545,6 +681,9 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4A4A56"/></marker>
+  <linearGradient id="flowgrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#8B5CFF"/><stop offset="50%" stop-color="#5B9CFF"/><stop offset="100%" stop-color="#22D3EE"/>
+  </linearGradient>
   <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C6CFF"/></marker>
 </defs></svg>
 
@@ -568,22 +707,30 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 <header class="hero" id="top">
   <div class="liquid"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
   <div class="grain"></div>
+  <div class="particles" aria-hidden="true"><span class="p" style="left:41.8%;top:28.4%;width:2.1px;height:2.1px;background:rgba(255,252,246,.68);animation-duration:31.2s;animation-delay:-21.8s;opacity:0.66;"></span><span class="p" style="left:24.3%;top:2.3%;width:2.3px;height:2.3px;background:rgba(255,252,246,.68);animation-duration:22.7s;animation-delay:-12.9s;opacity:0.44;"></span><span class="p" style="left:68.5%;top:43.1%;width:2.3px;height:2.3px;background:rgba(252,250,255,.62);animation-duration:33.9s;animation-delay:-17.0s;opacity:0.62;"></span><span class="p" style="left:33.2%;top:48.8%;width:2.5px;height:2.5px;background:rgba(255,249,240,.58);animation-duration:18.1s;animation-delay:-20.9s;opacity:0.6;"></span><span class="p" style="left:10.0%;top:78.0%;width:2.3px;height:2.3px;background:rgba(255,252,246,.68);animation-duration:16.4s;animation-delay:-3.5s;opacity:0.8;"></span><span class="p" style="left:19.5%;top:5.5%;width:2.5px;height:2.5px;background:rgba(252,250,255,.62);animation-duration:31.6s;animation-delay:-5.2s;opacity:0.83;"></span><span class="p" style="left:79.0%;top:63.9%;width:1.3px;height:1.3px;background:rgba(255,249,240,.58);animation-duration:33.1s;animation-delay:-19.7s;opacity:0.94;"></span><span class="p" style="left:47.5%;top:79.7%;width:1.9px;height:1.9px;background:rgba(255,249,240,.58);animation-duration:19.6s;animation-delay:-20.3s;opacity:0.89;"></span><span class="p" style="left:93.6%;top:49.1%;width:2.5px;height:2.5px;background:rgba(252,250,255,.62);animation-duration:21.7s;animation-delay:-10.7s;opacity:0.55;"></span><span class="p" style="left:70.6%;top:94.3%;width:2.1px;height:2.1px;background:rgba(255,255,255,.72);animation-duration:16.1s;animation-delay:-1.5s;opacity:0.73;"></span><span class="p" style="left:32.2%;top:94.1%;width:2.5px;height:2.5px;background:rgba(252,250,255,.62);animation-duration:18.0s;animation-delay:-14.7s;opacity:0.74;"></span><span class="p" style="left:59.1%;top:30.8%;width:1.4px;height:1.4px;background:rgba(255,249,240,.58);animation-duration:17.9s;animation-delay:-1.4s;opacity:0.85;"></span><span class="p" style="left:67.4%;top:65.5%;width:1.9px;height:1.9px;background:rgba(252,250,255,.62);animation-duration:32.2s;animation-delay:-21.1s;opacity:0.62;"></span><span class="p r" style="left:58.5%;top:85.0%;width:1.6px;height:1.6px;background:rgba(255,249,240,.58);animation-duration:19.4s;animation-delay:-8.3s;"></span><span class="p r" style="left:25.2%;top:54.8%;width:2.0px;height:2.0px;background:rgba(255,255,255,.72);animation-duration:18.7s;animation-delay:-9.0s;"></span><span class="p r" style="left:29.3%;top:82.2%;width:2.0px;height:2.0px;background:rgba(255,249,240,.58);animation-duration:21.6s;animation-delay:-0.8s;"></span><span class="p r" style="left:8.2%;top:33.8%;width:1.3px;height:1.3px;background:rgba(252,250,255,.62);animation-duration:24.7s;animation-delay:-21.6s;"></span><span class="p r" style="left:15.0%;top:63.1%;width:1.6px;height:1.6px;background:rgba(252,250,255,.62);animation-duration:24.8s;animation-delay:-10.5s;"></span><span class="p r" style="left:36.8%;top:16.5%;width:1.7px;height:1.7px;background:rgba(255,252,246,.68);animation-duration:17.8s;animation-delay:-17.0s;"></span><span class="p r" style="left:83.5%;top:30.9%;width:2.5px;height:2.5px;background:rgba(255,255,255,.72);animation-duration:19.9s;animation-delay:-6.1s;"></span><span class="p r" style="left:13.6%;top:69.3%;width:2.3px;height:2.3px;background:rgba(255,255,255,.72);animation-duration:16.4s;animation-delay:-7.2s;"></span><span class="p r" style="left:57.9%;top:26.2%;width:1.5px;height:1.5px;background:rgba(252,250,255,.62);animation-duration:18.3s;animation-delay:-21.1s;"></span><span class="p r" style="left:10.7%;top:10.8%;width:2.3px;height:2.3px;background:rgba(252,250,255,.62);animation-duration:13.3s;animation-delay:-9.8s;"></span><span class="p r" style="left:13.0%;top:28.4%;width:1.5px;height:1.5px;background:rgba(255,252,246,.68);animation-duration:17.0s;animation-delay:-20.7s;"></span></div>
   <div class="hero-photo"><img src="photo.jpg" alt="Gourav Thadani" fetchpriority="high"></div>
 
   <div class="wrap">
     <div class="hero-copy">
-      <div class="pill rv"><span class="pulse"></span> Currently between builds</div>
-      <h1 class="rv">I build the revenue systems startups <span class="grad">keep postponing</span>.</h1>
+      <h1 class="rv">I take on the problems founders <span class="grad">don't have time to own</span>.</h1>
       <p class="hero-sub rv">
-        Five years turning unowned problems into operating systems.
-        Most recently <b>Founder's Office at Praan Health</b> — where almost nothing I shipped existed before I arrived.
+        Five years turning ambiguity into operating systems that run without me.
+        Most recently <b>Founder's Office at Praan Health</b>, where almost nothing I shipped existed before I arrived.
       </p>
+      <div class="hero-meta rv" aria-hidden="true">
+        <span class="fm">Bangalore, IN</span>
+        <span class="fm">Operating since 2021</span>
+      </div>
       <div class="hero-cta rv">
-        <a class="btn ghost" href="#work">See the work
+        <a class="btn ghost" href="#work">See which ones
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5v9M3.5 8 7 11.5 10.5 8"/></svg>
         </a>
       </div>
     </div>
+  </div>
+  <div class="float-meta" aria-hidden="true">
+    <span class="fm fm1">Bangalore, IN</span>
+    <span class="fm fm3">Operating since 2021</span>
   </div>
   <div class="scroll-cue"><span>Scroll</span><i></i></div>
 </header>
@@ -591,8 +738,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 <!-- ============================ PROOF ============================ -->
 <section class="proof">
   <div class="proof-grid">
-    <div class="proof-item rv"><div class="n">₹19.67<sup>L</sup></div><div class="l">From one renewal drive I designed and ran</div></div>
-    <div class="proof-item rv"><div class="n">14,000<sup>+</sup></div><div class="l">Review base at 4.9★ — 5% of company revenue</div></div>
+    <div class="proof-item rv"><div class="n">₹30<sup>L+</sup></div><div class="l">From one renewal drive I designed and ran</div></div>
+    <div class="proof-item rv"><div class="n">14,000<sup>+</sup></div><div class="l">Review base at 4.9★, 5% of company revenue</div></div>
     <div class="proof-item rv"><div class="n">5,000<sup>+</sup></div><div class="l">Dormant leads revived, 2% of revenue in 6 months</div></div>
     <div class="proof-item rv"><div class="n">5<sup>×</sup></div><div class="l">Community growth, built from zero</div></div>
   </div>
@@ -610,25 +757,25 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <article class="pillar rv">
         <div class="ix">01</div>
         <h3>0-to-1 systems architecture</h3>
-        <p>The scaffolding a function needs before it can scale — taxonomies, SOPs, governance, data definitions. The unglamorous layer that decides whether the next twenty hires are productive or lost.</p>
+        <p>The scaffolding a function needs before it can scale: taxonomies, SOPs, governance, data definitions. The unglamorous layer that decides whether the next twenty hires are productive or lost.</p>
         <ul><li>SOP design</li><li>Governance</li><li>Metric stacks</li><li>Vendor ops</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">02</div>
         <h3>Revenue &amp; funnel operations</h3>
-        <p>Finding revenue already sitting inside the business — dormant pipelines, unasked referrals, churn with fixable reasons — and building machinery to convert it repeatedly.</p>
-        <ul><li>Referral engines</li><li>Lead retapping</li><li>Funnel hygiene</li><li>Attribution</li></ul>
+        <p>Finding revenue already sitting inside the business (dormant pipelines, unasked referrals, churn with fixable reasons), then building machinery to convert it repeatedly.</p>
+        <ul><li>R2 &amp; R3 engines</li><li>Renewal drives</li><li>Lead retapping</li><li>Attribution</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">03</div>
         <h3>Low-code &amp; AI engineering</h3>
-        <p>I'm not an engineer, and I stopped waiting for one. Apps Script, HTML web apps and LLM APIs cover most internal tooling — and two days beats a four-sprint queue.</p>
+        <p>I'm not an engineer, and I stopped waiting for one. Apps Script, HTML web apps and LLM APIs cover most internal tooling, and two days beats a four-sprint queue.</p>
         <ul><li>Apps Script</li><li>Claude API</li><li>Webhooks</li><li>Auto-reporting</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">04</div>
         <h3>Executive operating cadence</h3>
-        <p>The rhythm founders actually decide on — daily FTD snapshots, weekly business reviews, initiative accountability. Eight scattered workstreams into one page read in four minutes.</p>
+        <p>The rhythm founders actually decide on: daily FTD snapshots, weekly business reviews, initiative accountability. Eight scattered workstreams into one page read in four minutes.</p>
         <ul><li>WBR design</li><li>FTD tracking</li><li>Founder advisory</li><li>Dashboards</li></ul>
       </article>
     </div>
@@ -652,10 +799,10 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
         <div class="case-ix">01</div>
         <div>
           <div class="case-t">A referral engine with four channels and honest attribution</div>
-          <div class="case-org">Praan Health · Project R3VOLUTION</div>
+          <div class="case-org">Praan Health · Project R3VOLUTION · Reviews, Referrals &amp; Retention</div>
         </div>
         <div class="case-right">
-          <div class="case-kpi"><div class="v">₹3.1L</div><div class="k">Peak week</div></div>
+          <div class="case-kpi"><div class="v">₹3L+</div><div class="k">Peak week</div></div>
           <span class="chev"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l3.5 3.5L10 5"/></svg></span>
         </div>
       </button>
@@ -665,16 +812,16 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div>
             <div class="blk">
               <div class="blk-l">The situation</div>
-              <p>I was hired to execute front-line retention. Three weeks in it was clear the mandate was wrong — no shared definition of a referral, no way to tell which channel produced revenue, every win attributed twice or not at all. Executing harder against a broken measurement layer produces motion, not progress.</p>
+              <p>I was hired to execute front-line retention. Three weeks in it was clear the mandate was wrong. No shared definition of a referral, no way to tell which channel produced revenue, every win attributed twice or not at all. Executing harder against a broken measurement layer produces motion, not progress.</p>
               <p>So I renegotiated the scope: stop being the front line, build what the front line runs on.</p>
             </div>
             <div class="blk">
               <div class="blk-l">What I built</div>
               <ul>
-                <li><strong>A four-channel taxonomy</strong> — renewed members, online automated, online manual, community-sourced. Mutually exclusive was the hard part; it forced decisions about who owns a referral arriving through two paths.</li>
+                <li><strong>A four-channel taxonomy</strong>: renewed members, online automated, online manual, community-sourced. Mutually exclusive was the hard part; it forced decisions about who owns a referral arriving through two paths.</li>
                 <li><strong>An attribution stack</strong> on top, so every rupee traced to a channel and every channel had a cost-to-serve. This is what made the engine steerable rather than just measurable.</li>
-                <li><strong>A pilot-call motion</strong> — ~15 calls/week against a scored list, kept deliberately small so the logic could be validated before automating.</li>
-                <li><strong>Automated blasts</strong> — 120 sponsor, 340 member — templated and triggered.</li>
+                <li><strong>A pilot-call motion</strong>: ~15 calls/week against a scored list, kept deliberately small so the logic could be validated before automating.</li>
+                <li><strong>Automated blasts</strong>: 120 sponsor, 340 member, templated and triggered.</li>
               </ul>
             </div>
             <div class="blk">
@@ -684,8 +831,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <aside class="results">
             <div class="results-h">Outcomes</div>
-            <div class="res"><span class="rl">Renewal drive</span><span class="rv up">₹19.67L</span></div>
-            <div class="res"><span class="rl">Peak referral week</span><span class="rv up">₹3.1L</span></div>
+            <div class="res"><span class="rl">Renewal drive</span><span class="rv up">₹30L+</span></div>
+            <div class="res"><span class="rl">Peak referral week</span><span class="rv up">₹3L+</span></div>
             <div class="res"><span class="rl">Pilot calls</span><span class="rv">₹52k / wk</span></div>
             <div class="res"><span class="rl">Blasts sent</span><span class="rv">460</span></div>
             <div class="res"><span class="rl">Channels live</span><span class="rv">4</span></div>
@@ -720,12 +867,12 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
                 <li><strong>Segmented before scaling.</strong> One group of 2,500 is a broadcast list nobody reads. Five communities across 21 groups, split by cohort and intent, kept conversations dense enough that people replied.</li>
                 <li><strong>Built an engagement calendar</strong> so activity didn't depend on someone remembering.</li>
                 <li><strong>Instrumented for attribution</strong> from day one, wired into the same four-channel taxonomy. Without that, community activity is a vanity metric.</li>
-                <li><strong>Documented and handed it over</strong> — the actual test of whether something was built or just run.</li>
+                <li><strong>Documented and handed it over</strong>. That is the actual test of whether something was built or just run. It delivered <strong>25+ leads and ₹50k+ in its first week</strong>.</li>
               </ul>
             </div>
             <div class="blk">
               <div class="blk-l">The proof point</div>
-              <p>The number I care about is the smallest one: <strong>₹35k</strong>, the first conversion originating entirely inside the community. It settled the strategic question — community was a channel, not a cost centre — and the investment case stopped being a matter of opinion.</p>
+              <p>The number I care about is the smallest one: <strong>₹35k</strong>, the first conversion originating entirely inside the community. It settled the strategic question. Community was a channel, not a cost centre, and the investment case stopped being a matter of opinion.</p>
             </div>
           </div>
           <aside class="results">
@@ -733,7 +880,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
             <div class="res"><span class="rl">Members</span><span class="rv up">500 → 2,500+</span></div>
             <div class="res"><span class="rl">Communities / groups</span><span class="rv">5 / 21</span></div>
             <div class="res"><span class="rl">Leads delivered</span><span class="rv">25+</span></div>
-            <div class="res"><span class="rl">Revenue by handover</span><span class="rv up">₹50k</span></div>
+            <div class="res"><span class="rl">Revenue, first week</span><span class="rv up">₹50k+</span></div>
             <div class="res"><span class="rl">First referral</span><span class="rv">₹35k</span></div>
           </aside>
         </div>
@@ -744,7 +891,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <button class="case-head" aria-expanded="false" data-case>
         <div class="case-ix">03</div>
         <div>
-          <div class="case-t">Member Experience from zero — seven workstreams, one data model</div>
+          <div class="case-t">Member Experience from zero: seven workstreams, one data model</div>
           <div class="case-org">Praan Health · Governance &amp; logistics</div>
         </div>
         <div class="case-right">
@@ -763,10 +910,10 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
             <div class="blk">
               <div class="blk-l">What I stood up</div>
               <ul>
-                <li><strong>A common MX data model</strong> across all seven workstreams — prerequisite for everything else, and the least visible.</li>
+                <li><strong>A common MX data model</strong> across all seven workstreams. Prerequisite for everything else, and the least visible.</li>
                 <li><strong>SOPs with an audit mechanism.</strong> An SOP without a compliance check is a suggestion. We held <strong>92%</strong>, and the 8% gap was useful signal about which processes were badly designed rather than badly followed.</li>
-                <li><strong>WoW metrics automation</strong> — Apps Script pulling from Workspace into dashboards, replacing a manual compile that ate most of a day each week.</li>
-                <li><strong>The Welcome Kit pipeline, end to end</strong> — enrollment → validation → Wednesday work-list → vendor dispatch → confirmation. Scaled to a 500-box MOQ, ~100 kits for the June cohort.</li>
+                <li><strong>WoW metrics automation</strong>: Apps Script pulling from Workspace into dashboards, replacing a manual compile that ate most of a day each week.</li>
+                <li><strong>The Welcome Kit pipeline, end to end</strong>: enrollment → validation → Wednesday work-list → vendor dispatch → confirmation. Scaled to a 500-box MOQ, ~100 kits for the June cohort.</li>
               </ul>
             </div>
             <div class="blk">
@@ -790,7 +937,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <button class="case-head" aria-expanded="false" data-case>
         <div class="case-ix">04</div>
         <div>
-          <div class="case-t">Reviews, referrals and 5,000 dormant leads brought back</div>
+          <div class="case-t">The R2 engine, and 5,000 dormant leads brought back</div>
           <div class="case-org">Ditto Insurance · Business Operations · 4 years</div>
         </div>
         <div class="case-right">
@@ -804,21 +951,21 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div>
             <div class="blk">
               <div class="blk-l">Scale</div>
-              <p>Daily lead allotment across <strong>7,000+ leads a week</strong>, plus funnel hygiene, advisor onboarding and the feedback loop. At that volume small structural improvements compound — and so do small structural failures.</p>
+              <p>Daily lead allotment across <strong>7,000+ leads a week</strong>, plus funnel hygiene, advisor onboarding and the feedback loop. At that volume small structural improvements compound, and so do small structural failures.</p>
             </div>
             <div class="blk">
-              <div class="blk-l">Reviews &amp; referrals</div>
+              <div class="blk-l">R2: reviews &amp; referrals</div>
               <ul>
                 <li>Built from nothing, including the tracking SOPs that made it durable rather than campaign-shaped.</li>
-                <li>Scaled to a <strong>14,000+ review base at 4.9★</strong> — roughly <strong>5% of total business</strong>.</li>
+                <li>Scaled to a <strong>14,000+ review base at 4.9★</strong>, roughly <strong>5% of total business</strong>.</li>
                 <li>The insight: reviews and referrals are the same asset asked for at two different moments. One system for both roughly doubled the yield from the same goodwill.</li>
               </ul>
             </div>
             <div class="blk">
               <div class="blk-l">Lead retapping</div>
               <ul>
-                <li>Most "dead" leads aren't dead — they're badly timed. I built a retapping motion to test that systematically rather than anecdotally.</li>
-                <li><strong>5,000+ leads revived</strong>, contributing <strong>2% of company revenue in six months</strong> — from pipeline already paid for and abandoned.</li>
+                <li>Most "dead" leads aren't dead. They're badly timed. I built a retapping motion to test that systematically rather than anecdotally.</li>
+                <li><strong>5,000+ leads revived</strong>, contributing <strong>2% of company revenue in six months</strong>, from pipeline already paid for and abandoned.</li>
                 <li><strong>+20% funnel hygiene</strong>, which stopped the dormant pool refilling at the same rate.</li>
               </ul>
             </div>
@@ -844,7 +991,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <button class="case-head" aria-expanded="false" data-case>
         <div class="case-ix">05</div>
         <div>
-          <div class="case-t">Offline growth — four pilots, and the cheapest one won</div>
+          <div class="case-t">Offline growth: four pilots, and the cheapest one won</div>
           <div class="case-org">Praan Health · Growth experiments</div>
         </div>
         <div class="case-right">
@@ -863,22 +1010,22 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
             <div class="blk">
               <div class="blk-l">The pilots</div>
               <ul>
-                <li><strong>Warm leads reachout — ₹1.1L, 2 conversions.</strong> Best return per rupee by a wide margin, because the audience already knew us.</li>
-                <li><strong>Engagement calls — ₹80k.</strong> Existing members contacted with a real reason to talk rather than a pitch. Doubled as a retention signal.</li>
-                <li><strong>Society activations — 12 leads, ₹40k.</strong> Going where the demographic already lives. Lower volume, higher intent.</li>
-                <li><strong>Health camps and "Switch On" seminars.</strong> Brand-led, slower payback — but the highest-intent leads and the only channel generating word of mouth on its own.</li>
+                <li><strong>Warm leads reachout: ₹1.1L, 2 conversions.</strong> Best return per rupee by a wide margin, because the audience already knew us.</li>
+                <li><strong>Engagement calls: ₹80k.</strong> Existing members contacted with a real reason to talk rather than a pitch. Doubled as a retention signal.</li>
+                <li><strong>Society activations &amp; health camps: 12 high-intent leads, ₹40k+.</strong> Standardised the format and went where the demographic already lives. Lower volume, far higher intent.</li>
+                <li><strong>Health camps and "Switch On" seminars.</strong> Brand-led and slower to pay back, but the highest-intent leads and the only channel generating word of mouth on its own.</li>
               </ul>
             </div>
             <div class="blk">
               <div class="blk-l">What I handed back</div>
-              <p>The pilots said the same thing three ways: <strong>proximity beats reach</strong>. An audience that already has a relationship with you converts at a multiple of a cold one — a budget-allocation argument, not a marketing opinion.</p>
+              <p>The pilots said the same thing three ways: <strong>proximity beats reach</strong>. An audience that already has a relationship with you converts at a multiple of a cold one. That is a budget-allocation argument, not a marketing opinion.</p>
             </div>
           </div>
           <aside class="results">
             <div class="results-h">Outcomes</div>
             <div class="res"><span class="rl">Warm leads</span><span class="rv up">₹1.1L</span></div>
             <div class="res"><span class="rl">Engagement calls</span><span class="rv up">₹80k</span></div>
-            <div class="res"><span class="rl">Society activations</span><span class="rv up">₹40k · 12 leads</span></div>
+            <div class="res"><span class="rl">Activations &amp; camps</span><span class="rv up">₹40k+ · 12 leads</span></div>
             <div class="res"><span class="rl">Pilots in parallel</span><span class="rv">4</span></div>
             <div class="res"><span class="rl">Recommendation</span><span class="rv">2 scale, 2 hold</span></div>
           </aside>
@@ -934,7 +1081,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
         </div>
       </div>
-      <p class="dg-cap" style="border:0;padding-top:14px">Default state reproduces the real peak week: <b>₹3.11L</b> across four channels. Rates and ticket sizes are illustrative; the model structure is the one I built. The point was never the total — it was making yield-per-touch visible so budget could be argued with numbers.</p>
+      <p class="dg-cap" style="border:0;padding-top:14px">Default state sits at the real peak week: <b>₹3L+</b> across four channels. Rates and ticket sizes are illustrative; the model structure is the one I built. The point was never the total. It was making yield-per-touch visible so budget could be argued with numbers.</p>
     </div>
 
     <div class="panel rv" id="t2" role="tabpanel">
@@ -959,7 +1106,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
             </button>
             <button class="btn-d o" id="clrBtn">Clear</button>
           </div>
-          <div class="out" id="out">Press <b>Generate WBR summary</b> — the narrative is composed from the numbers above, not written by hand.</div>
+          <div class="out" id="out">Press <b>Generate WBR summary</b>. The narrative is composed from the numbers above, not written by hand.</div>
         </div>
       </div>
       <p class="dg-cap" style="border:0;padding-top:14px">The real version ran on Apps Script against live Workspace data and posted to the founders' channel every Monday. Eight initiatives, one page, four minutes to read.</p>
@@ -993,7 +1140,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <path class="ln" d="M490 236 L560 236" marker-end="url(#ar)"/><path class="lna" d="M635 206 L635 156" marker-end="url(#ar2)"/>
           <path class="lna" d="M710 126 L780 126" marker-end="url(#ar2)"/><path class="ln" d="M420 66 L470 66 L470 90" marker-end="url(#ar)" opacity=".6"/>
         </svg>
-        <div class="dg-cap"><b>Welcome Kit dispatch pipeline.</b> The Wednesday trigger is the load-bearing decision — a fixed weekly batch let us commit to a 500-box MOQ, which is what made unit economics work. The exception queue exists because roughly one in twelve enrollments has an address problem, and silently failing those was the failure mode of the manual process it replaced.</div>
+        <div class="dg-cap"><b>Welcome Kit dispatch pipeline.</b> The Wednesday trigger is the load-bearing decision. A fixed weekly batch let us commit to a 500-box MOQ, which is what made unit economics work. The exception queue exists because roughly one in twelve enrollments has an address problem, and silently failing those was the failure mode of the manual process it replaced.</div>
       </div>
     </div>
 
@@ -1025,7 +1172,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <path class="k2" d="M691 168 L691 239 L564 239" marker-end="url(#ar)"/><path class="k2" d="M414 239 L362 239" marker-end="url(#ar)"/>
           <path class="k2" d="M287 212 L287 168" marker-end="url(#ar)" stroke-dasharray="4 4"/><path class="k2" d="M766 137 L796 137" opacity=".5"/>
         </svg>
-        <div class="dg-cap"><b>Milestone-triggered WhatsApp badges.</b> The dedupe ledger took longest to get right — an event stream will happily fire the same milestone three times, and a member receiving "congratulations on your first week" twice destroys the credibility of every future message. The dashed line is the feedback loop: engagement lift per badge type decided what survived into Phase 2.</div>
+        <div class="dg-cap"><b>Milestone-triggered WhatsApp badges.</b> The dedupe ledger took longest to get right. An event stream will happily fire the same milestone three times, and a member receiving "congratulations on your first week" twice destroys the credibility of every future message. The dashed line is the feedback loop: engagement lift per badge type decided what survived into Phase 2.</div>
       </div>
     </div>
 
@@ -1057,7 +1204,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <path class="k3" d="M705 188 L705 214 L300 214 L300 182" marker-end="url(#ar)" stroke-dasharray="4 4"/>
           <text class="s3" x="316" y="208" fill="#63636E">SCORING FEEDBACK LOOP</text>
         </svg>
-        <div class="dg-cap"><b>Lead retapping and pipeline recovery.</b> Dormant leads aren't one pool, they're three — treating them identically is why most retapping campaigns fail. Tier C is the counterintuitive one: deliberately not contacting a segment and re-scoring in 90 days outperformed contacting everyone, because burning a lead with a badly-timed call costs more than waiting.</div>
+        <div class="dg-cap"><b>Lead retapping and pipeline recovery.</b> Dormant leads aren't one pool, they're three. Treating them identically is why most retapping campaigns fail. Tier C is the counterintuitive one: deliberately not contacting a segment and re-scoring in 90 days outperformed contacting everyone, because burning a lead with a badly-timed call costs more than waiting.</div>
       </div>
     </div>
   </div>
@@ -1066,6 +1213,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 <!-- ============================ ROADMAP ============================ -->
 <section class="sec" id="path">
   <div class="liquid path-liquid"><span class="blob b2"></span><span class="blob b4"></span></div>
+  <div class="particles" aria-hidden="true"><span class="p" style="left:16.3%;top:29.1%;width:2.1px;height:2.1px;background:rgba(255,255,255,.72);animation-duration:27.5s;animation-delay:-0.2s;opacity:0.84;"></span><span class="p" style="left:11.0%;top:79.9%;width:1.5px;height:1.5px;background:rgba(252,250,255,.62);animation-duration:22.5s;animation-delay:-7.8s;opacity:0.49;"></span><span class="p" style="left:77.7%;top:39.6%;width:1.3px;height:1.3px;background:rgba(255,255,255,.72);animation-duration:16.6s;animation-delay:-5.1s;opacity:0.6;"></span><span class="p" style="left:68.2%;top:70.4%;width:2.4px;height:2.4px;background:rgba(252,250,255,.62);animation-duration:25.4s;animation-delay:-1.7s;opacity:0.86;"></span><span class="p" style="left:71.7%;top:59.0%;width:1.6px;height:1.6px;background:rgba(255,252,246,.68);animation-duration:27.4s;animation-delay:-14.1s;opacity:0.41;"></span><span class="p" style="left:17.1%;top:82.0%;width:1.6px;height:1.6px;background:rgba(252,250,255,.62);animation-duration:30.5s;animation-delay:-19.9s;opacity:0.77;"></span><span class="p" style="left:64.0%;top:59.9%;width:2.6px;height:2.6px;background:rgba(252,250,255,.62);animation-duration:26.9s;animation-delay:-2.5s;opacity:0.57;"></span><span class="p r" style="left:91.9%;top:76.6%;width:2.4px;height:2.4px;background:rgba(255,255,255,.72);animation-duration:13.1s;animation-delay:-7.7s;"></span><span class="p r" style="left:74.4%;top:62.8%;width:1.7px;height:1.7px;background:rgba(252,250,255,.62);animation-duration:15.1s;animation-delay:-20.5s;"></span><span class="p r" style="left:97.8%;top:54.2%;width:2.5px;height:2.5px;background:rgba(252,250,255,.62);animation-duration:23.1s;animation-delay:-16.3s;"></span><span class="p r" style="left:24.6%;top:58.3%;width:2.0px;height:2.0px;background:rgba(255,249,240,.58);animation-duration:17.6s;animation-delay:-14.8s;"></span><span class="p r" style="left:97.4%;top:87.7%;width:2.2px;height:2.2px;background:rgba(255,249,240,.58);animation-duration:25.4s;animation-delay:-16.6s;"></span></div>
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">The path</div>
@@ -1074,57 +1222,58 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
     </div>
 
     <div class="roadmap rv" id="roadmap">
+      <span class="rm-rail" id="rmRail"></span><span class="rm-fill" id="rmFill"></span>
       <div class="rm-item" data-i="0">
         <div class="rm-card">
-          <div class="rm-yr"><span>2018 — 2021</span><span class="dur">3 yrs</span></div>
+          <div class="rm-yr"><span>2018 – 2021</span><span class="dur">3 yrs</span></div>
           <h3>BBA, Finance &amp; Intl. Business</h3>
           <div class="co">Christ University</div>
           <p>Where the habit of reaching for unit economics first came from.</p>
           <div class="rm-chips"><span class="chip">Finance</span><span class="chip">Intl. Business</span></div>
         </div>
-        <button class="rm-badge" data-i="0" aria-label="Christ University" title="Christ University" aria-pressed="false">
+        <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="0" aria-label="Christ University" title="Christ University" aria-pressed="false">
           <b>CU</b>
-          <img src="logo-christ.png" alt="" onerror="this.remove()">
-        </button>
+          <img src="logo-christ.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()">
+        </button></div>
       </div>
       <div class="rm-item" data-i="1">
         <div class="rm-card">
-          <div class="rm-yr"><span>2021 — 2025</span><span class="dur">3 yrs 10 mo</span></div>
+          <div class="rm-yr"><span>2021 – 2025</span><span class="dur">3 yrs 10 mo</span></div>
           <h3>Manager, Business Operations</h3>
           <div class="co">Ditto Insurance</div>
-          <p>Ops at 7,000+ leads a week — and the revenue already sitting inside it.</p>
+          <p>Ops at 7,000+ leads a week, and the revenue already sitting inside it.</p>
           <div class="rm-chips"><span class="chip hl">14,000+ reviews</span><span class="chip hl">5,000+ revived</span></div>
         </div>
-        <button class="rm-badge" data-i="1" aria-label="Ditto Insurance" title="Ditto Insurance" aria-pressed="false">
+        <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="1" aria-label="Ditto Insurance" title="Ditto Insurance" aria-pressed="false">
           <b>D</b>
-          <img src="logo-ditto.png" alt="" onerror="this.remove()">
-        </button>
+          <img src="logo-ditto.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()">
+        </button></div>
       </div>
       <div class="rm-item" data-i="2">
         <div class="rm-card">
-          <div class="rm-yr"><span>Jun — Nov 2025</span><span class="dur">6 mo</span></div>
+          <div class="rm-yr"><span>Jun – Nov 2025</span><span class="dur">6 mo</span></div>
           <h3>Program Manager</h3>
           <div class="co">CoverSure</div>
           <p>Built B2C insurance operations from scratch.</p>
           <div class="rm-chips"><span class="chip">B2C ops from zero</span><span class="chip">QA</span></div>
         </div>
-        <button class="rm-badge" data-i="2" aria-label="CoverSure" title="CoverSure" aria-pressed="false">
+        <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="2" aria-label="CoverSure" title="CoverSure" aria-pressed="false">
           <b>CS</b>
-          <img src="logo-coversure.png" alt="" onerror="this.remove()">
-        </button>
+          <img src="logo-coversure.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()">
+        </button></div>
       </div>
       <div class="rm-item now" data-i="3">
         <div class="rm-card">
-          <div class="rm-yr"><span>Nov 2025 — May 2026</span><span class="dur">7 mo</span></div>
+          <div class="rm-yr"><span>Nov 2025 – May 2026</span><span class="dur">7 mo</span></div>
           <h3>Founder's Office</h3>
           <div class="co">Praan Health</div>
-          <p>R3, Member Experience and Community — reporting to founders.</p>
-          <div class="rm-chips"><span class="chip hl">₹19.67L drive</span><span class="chip hl">₹3.1L peak week</span></div>
+          <p>R3 systems, Member Experience and Community, reporting to founders.</p>
+          <div class="rm-chips"><span class="chip hl">₹30L+ drive</span><span class="chip hl">₹3L+ peak week</span></div>
         </div>
-        <button class="rm-badge" data-i="3" aria-label="Praan Health" title="Praan Health" aria-pressed="false">
+        <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="3" aria-label="Praan Health" title="Praan Health" aria-pressed="false">
           <b>P</b>
-          <img src="logo-praan.png" alt="" onerror="this.remove()">
-        </button>
+          <img src="logo-praan.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()">
+        </button></div>
       </div>
     </div>
 
@@ -1133,7 +1282,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-pane-h">
             <div>
               <h3>BBA, Finance &amp; Intl. Business</h3>
-              <div class="co">Christ University · 2018 — 2021</div>
+              <div class="co">Christ University · 2018 – 2021</div>
             </div>
             <a class="rm-site" href="https://www.christuniversity.in/" target="_blank" rel="noopener">christuniversity.in
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
@@ -1145,37 +1294,37 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-pane-h">
             <div>
               <h3>Manager, Business Operations</h3>
-              <div class="co">Ditto Insurance · 2021 — 2025</div>
+              <div class="co">Ditto Insurance · 2021 – 2025</div>
             </div>
             <a class="rm-site" href="https://joinditto.in/" target="_blank" rel="noopener">joinditto.in
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Ran daily lead allotment across <b>7,000+ leads a week</b> and lifted funnel hygiene <b>20%</b>.</li><li>Built the Reviews &amp; Referrals engine to a <b>14,000+ base at 4.9★</b> — roughly <b>5% of total business</b>.</li><li>Revived <b>5,000+ dormant leads</b>, adding <b>2% of company revenue</b> in six months.</li><li>Cut advisor onboarding ramp <b>25%</b> and processed 3,000+ feedback records into VoC insight.</li></ul>
+          <ul><li>Ran daily lead allotment across <b>7,000+ leads a week</b> and lifted funnel hygiene <b>20%</b>.</li><li>Built the Reviews &amp; Referrals engine to a <b>14,000+ base at 4.9★</b>, roughly <b>5% of total business</b>.</li><li>Revived <b>5,000+ dormant leads</b>, adding <b>2% of company revenue</b> in six months.</li><li>Cut advisor onboarding ramp <b>25%</b> and processed 3,000+ feedback records into VoC insight.</li></ul>
         </div>
         <div class="rm-pane" data-pane="2">
           <div class="rm-pane-h">
             <div>
               <h3>Program Manager</h3>
-              <div class="co">CoverSure · Jun — Nov 2025</div>
+              <div class="co">CoverSure · Jun – Nov 2025</div>
             </div>
             <a class="rm-site" href="https://www.coversure.in/" target="_blank" rel="noopener">coversure.in
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Designed B2C operations from zero — funnel architecture, QA frameworks and advisor enablement.</li><li>Led an integrated team across Engagement, Quality, Training and Operations against shared KPIs.</li><li>Laid the first B2B operational structures, including insurer relationships and enterprise workflows.</li></ul>
+          <ul><li>Designed B2C operations from zero: funnel architecture, QA frameworks and advisor enablement.</li><li>Led an integrated team across Engagement, Quality, Training and Operations against shared KPIs.</li><li>Laid the first B2B operational structures, including insurer relationships and enterprise workflows.</li></ul>
         </div>
         <div class="rm-pane" data-pane="3">
           <div class="rm-pane-h">
             <div>
               <h3>Founder's Office</h3>
-              <div class="co">Praan Health · Nov 2025 — May 2026</div>
+              <div class="co">Praan Health · Nov 2025 – May 2026</div>
             </div>
             <a class="rm-site" href="https://www.praan.health/" target="_blank" rel="noopener">praan.health
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Architected <b>Project R3VOLUTION</b> — a four-channel referral engine that peaked at <b>₹3.1L in a single week</b>.</li><li>Designed and ran a renewal drive that closed <b>₹19.67L</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b>, holding <b>92% SOP compliance</b>.</li></ul>
+          <ul><li>Architected <b>Project R3VOLUTION</b>, a four-channel referral engine that peaked at <b>₹3L+ in a single week</b>.</li><li>Designed and ran a renewal drive that closed <b>₹30L+</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b>, holding <b>92% SOP compliance</b>.</li></ul>
         </div>
     </div>
   </div>
@@ -1185,15 +1334,16 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 <!-- ============================ CTA ============================ -->
 <section class="sec cta" id="contact">
   <div class="liquid" style="opacity:.34"><span class="blob b1"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+  <div class="particles" aria-hidden="true"><span class="p" style="left:22.7%;top:17.6%;width:1.6px;height:1.6px;background:rgba(255,252,246,.68);animation-duration:19.3s;animation-delay:-8.3s;opacity:0.79;"></span><span class="p" style="left:50.2%;top:72.1%;width:2.5px;height:2.5px;background:rgba(255,255,255,.72);animation-duration:17.0s;animation-delay:-20.4s;opacity:0.61;"></span><span class="p" style="left:56.2%;top:82.3%;width:2.2px;height:2.2px;background:rgba(255,255,255,.72);animation-duration:20.2s;animation-delay:-21.2s;opacity:0.73;"></span><span class="p" style="left:16.6%;top:70.3%;width:2.6px;height:2.6px;background:rgba(252,250,255,.62);animation-duration:33.8s;animation-delay:-18.0s;opacity:0.84;"></span><span class="p" style="left:11.0%;top:58.5%;width:2.5px;height:2.5px;background:rgba(255,255,255,.72);animation-duration:25.1s;animation-delay:-16.2s;opacity:0.93;"></span><span class="p" style="left:61.8%;top:73.2%;width:1.7px;height:1.7px;background:rgba(255,255,255,.72);animation-duration:19.4s;animation-delay:-13.6s;opacity:0.58;"></span><span class="p" style="left:32.2%;top:95.4%;width:1.8px;height:1.8px;background:rgba(255,252,246,.68);animation-duration:17.9s;animation-delay:-1.7s;opacity:0.44;"></span><span class="p" style="left:92.9%;top:65.9%;width:1.5px;height:1.5px;background:rgba(255,255,255,.72);animation-duration:28.7s;animation-delay:-10.4s;opacity:0.68;"></span><span class="p" style="left:3.9%;top:64.2%;width:1.5px;height:1.5px;background:rgba(255,255,255,.72);animation-duration:16.8s;animation-delay:-6.1s;opacity:0.72;"></span><span class="p r" style="left:45.5%;top:24.2%;width:1.4px;height:1.4px;background:rgba(252,250,255,.62);animation-duration:18.0s;animation-delay:-10.7s;"></span><span class="p r" style="left:18.2%;top:37.1%;width:1.7px;height:1.7px;background:rgba(255,255,255,.72);animation-duration:20.9s;animation-delay:-4.7s;"></span><span class="p r" style="left:74.7%;top:64.8%;width:2.1px;height:2.1px;background:rgba(255,255,255,.72);animation-duration:24.2s;animation-delay:-15.4s;"></span><span class="p r" style="left:90.0%;top:38.3%;width:1.3px;height:1.3px;background:rgba(255,249,240,.58);animation-duration:21.0s;animation-delay:-18.1s;"></span><span class="p r" style="left:21.0%;top:84.3%;width:2.2px;height:2.2px;background:rgba(252,250,255,.62);animation-duration:22.3s;animation-delay:-2.0s;"></span><span class="p r" style="left:30.7%;top:90.7%;width:1.7px;height:1.7px;background:rgba(252,250,255,.62);animation-duration:22.7s;animation-delay:-10.2s;"></span><span class="p r" style="left:17.6%;top:42.7%;width:1.7px;height:1.7px;background:rgba(255,252,246,.68);animation-duration:21.8s;animation-delay:-8.2s;"></span><span class="p r" style="left:93.3%;top:32.3%;width:2.4px;height:2.4px;background:rgba(255,252,246,.68);animation-duration:16.3s;animation-delay:-18.6s;"></span><span class="p r" style="left:50.4%;top:24.4%;width:1.9px;height:1.9px;background:rgba(255,249,240,.58);animation-duration:21.9s;animation-delay:-15.8s;"></span></div>
   <img class="cta-mark" src="mark.png" alt="">
   <div class="wrap">
     <div class="cta-in">
-      <div class="eyebrow rv">Let's talk</div>
-      <h2 class="rv">So — what's the thing <span class="grad">nobody owns</span> yet?</h2>
-      <p class="rv">Every build on this page started as exactly that — a problem sitting between two teams until someone finally handed it over. If you've got one, I'd like to hear about it.</p>
+      <div class="eyebrow rv">The unowned problem</div>
+      <h2 class="rv">Every company has one.<br><span class="grad">What's yours?</span></h2>
+      <p class="rv">Every build on this page started the same way: a problem sitting between two teams, owned by neither, until someone finally handed it over. If that sounds familiar, I'd like to hear about it.</p>
       <div class="rv">
         <a class="btn" href="https://cal.com/thadani-g/chatwithgt" target="_blank" rel="noopener">
-          Book a call
+          Let's chat
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
         </a>
       </div>
@@ -1211,11 +1361,12 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 
 <footer>
   <div class="liquid foot-liquid"><span class="blob b1"></span><span class="blob b3"></span></div>
+  <div class="particles" aria-hidden="true"><span class="p r" style="left:46.6%;top:65.3%;width:1.7px;height:1.7px;background:rgba(255,249,240,.58);animation-duration:21.0s;animation-delay:-6.2s;"></span><span class="p r" style="left:61.5%;top:45.7%;width:1.9px;height:1.9px;background:rgba(255,249,240,.58);animation-duration:25.7s;animation-delay:-4.7s;"></span><span class="p r" style="left:91.7%;top:80.9%;width:2.2px;height:2.2px;background:rgba(252,250,255,.62);animation-duration:13.2s;animation-delay:-11.0s;"></span><span class="p r" style="left:44.1%;top:66.1%;width:1.4px;height:1.4px;background:rgba(255,249,240,.58);animation-duration:25.9s;animation-delay:-20.7s;"></span><span class="p r" style="left:31.3%;top:66.3%;width:2.6px;height:2.6px;background:rgba(252,250,255,.62);animation-duration:24.6s;animation-delay:-8.1s;"></span><span class="p r" style="left:89.5%;top:65.1%;width:1.3px;height:1.3px;background:rgba(255,249,240,.58);animation-duration:23.9s;animation-delay:-6.8s;"></span><span class="p r" style="left:54.8%;top:53.1%;width:2.3px;height:2.3px;background:rgba(255,255,255,.72);animation-duration:23.4s;animation-delay:-18.6s;"></span><span class="p r" style="left:3.2%;top:73.8%;width:2.4px;height:2.4px;background:rgba(255,255,255,.72);animation-duration:14.0s;animation-delay:-19.8s;"></span><span class="p r" style="left:49.5%;top:70.5%;width:1.3px;height:1.3px;background:rgba(255,249,240,.58);animation-duration:20.0s;animation-delay:-10.8s;"></span></div>
   <div class="wrap">
     <img class="foot-logo" src="logo.png" alt="Gourav Thadani">
     <div class="foot">
       <div>© <span id="yr">2026</span> Gourav Thadani</div>
-      <div class="mono">BUILT FROM SCRATCH · NO TEMPLATE · NO FRAMEWORK</div>
+      <div class="sign">Another thing nobody asked me to build.</div>
     </div>
   </div>
 </footer>
@@ -1301,7 +1452,7 @@ document.querySelectorAll('.tab').forEach(function(t){
 });
 
 /* ============================================================
-   DEMO 1 — ATTRIBUTION MODEL
+   DEMO 1 · ATTRIBUTION MODEL
    ============================================================ */
 var CH=[
   {n:'Renewed members',  vol:30,  max:90,  conv:.20,  ticket:18000, c:'#8B5CFF'},
@@ -1357,7 +1508,7 @@ function calc(){
   y.forEach(function(v,i){ if(v>y[best])best=i; if(v<y[worst])worst=i; });
   var mult=(y[worst]>0?(y[best]/y[worst]).toFixed(1):'∞');
   document.getElementById('insight').innerHTML=
-    '<b>Yield per touch:</b> '+CH[best].n.toLowerCase()+' returns '+inr(y[best])+' per outreach — <b>'+mult+'×</b> what '+
+    '<b>Yield per touch:</b> '+CH[best].n.toLowerCase()+' returns '+inr(y[best])+' per outreach, <b>'+mult+'×</b> what '+
     CH[worst].n.toLowerCase()+' returns ('+inr(y[worst])+'). Volume isn\'t the lever here; channel mix is.';
 }
 CH.forEach(function(c,i){ document.getElementById('s'+i).addEventListener('input',calc); });
@@ -1365,7 +1516,7 @@ document.getElementById('uplift').addEventListener('input',calc);
 calc();
 
 /* ============================================================
-   DEMO 2 — WBR
+   DEMO 2 · WBR
    ============================================================ */
 var WEEKS=['W22','W23','W24','W25','W26','W27'];
 var REV=[186500,214000,197000,248000,276500,311190];
@@ -1378,7 +1529,7 @@ var INITS=[
   {n:'Welcome kit dispatch',     u:'',  s:[22,31,44,58,79,100],                t:90},
   {n:'Digital badges (Phase 1)', u:'',  s:[0,0,2,6,11,18],                     t:24},
   {n:'MX governance & SOP',      u:'%', s:[86,89,90,91,92,92],                 t:92},
-  {n:'Renewal drive',            u:'L', s:[1.9,3.4,5.1,9.8,14.2,19.67],        t:18},
+  {n:'Renewal drive',            u:'L', s:[2.4,5.1,8.6,15.2,22.4,30.6],        t:28},
   {n:'Warm leads reachout',      u:'k', s:[0,12,28,44,72,110],                 t:100},
   {n:'Offline activations',      u:'',  s:[0,3,5,7,9,12],                      t:15}
 ];
@@ -1394,7 +1545,7 @@ WEEKS.forEach(function(w,i){
   weeksEl.appendChild(b);
 });
 function dTag(now,prev,inv){
-  if(prev===undefined||prev===null) return '<div class="td fl">— first week</div>';
+  if(prev===undefined||prev===null) return '<div class="td fl">no prior week</div>';
   var d=now-prev;
   if(Math.abs(d)<1e-4) return '<div class="td fl">→ flat WoW</div>';
   var pct=prev!==0?Math.round(d/Math.abs(prev)*100):100;
@@ -1441,7 +1592,7 @@ function buildSummary(){
   });
   var revD=p>=0?Math.round((REV[cur]-REV[p])/REV[p]*100):0;
   var L=[];
-  L.push('WEEKLY BUSINESS REVIEW — '+WEEKS[cur]);L.push('');
+  L.push('WEEKLY BUSINESS REVIEW · '+WEEKS[cur]);L.push('');
   L.push('HEADLINE');
   L.push('  Revenue closed at '+inr(REV[cur])+(p>=0?', '+(revD>=0?'up ':'down ')+Math.abs(revD)+'% week over week.':'.'));
   L.push('  '+REF[cur]+' referral conversions. SOP compliance at '+SOP[cur]+'%.');
@@ -1452,7 +1603,7 @@ function buildSummary(){
   L.push('');L.push('NEEDS A DECISION');
   var behind=INITS.filter(function(it){return it.s[cur]/it.t<0.8;});
   if(!behind.length) L.push('  Nothing below threshold. No escalations this week.');
-  else behind.forEach(function(it){ L.push('  · '+it.n+' at '+Math.round(it.s[cur]/it.t*100)+'% of target — needs resourcing or a reset target.'); });
+  else behind.forEach(function(it){ L.push('  · '+it.n+' at '+Math.round(it.s[cur]/it.t*100)+'% of target. Needs resourcing or a reset target.'); });
   L.push('');L.push('Auto-composed from the initiative tracker. No manual write-up.');
   return L.join('\n');
 }
@@ -1470,12 +1621,12 @@ function typeOut(txt){
 document.getElementById('genBtn').addEventListener('click',function(){ typeOut(buildSummary()); });
 document.getElementById('clrBtn').addEventListener('click',function(){
   clearInterval(typing);
-  document.getElementById('out').innerHTML='Press <b>Generate WBR summary</b> — the narrative is composed from the numbers above, not written by hand.';
+  document.getElementById('out').innerHTML='Press <b>Generate WBR summary</b>. The narrative is composed from the numbers above, not written by hand.';
 });
 render(); drawSpark();
 
 /* ============================================================
-   ROADMAP — station selection
+   ROADMAP · station selection
    ============================================================ */
 (function(){
   var rm=document.getElementById('roadmap');
@@ -1483,20 +1634,57 @@ render(); drawSpark();
   var items=[].slice.call(rm.querySelectorAll('.rm-item'));
   var panes=[].slice.call(document.querySelectorAll('.rm-pane'));
   var sel=items.length-1;                       // default: current role
+  var rail=document.getElementById('rmRail'), fill=document.getElementById('rmFill');
+  var shown=false;
 
-  function select(i,scroll){
+  // offset* rather than getBoundingClientRect, so the selected station's
+  // lift/scale transform doesn't skew the measurements
+  function centres(){
+    var vertical=window.innerWidth<=900;
+    return items.map(function(it){
+      var n=it.querySelector('.rm-node');
+      return vertical ? it.offsetTop + n.offsetTop + n.offsetHeight/2
+                      : it.offsetLeft + n.offsetLeft + n.offsetWidth/2;
+    });
+  }
+
+  // rail begins at the first logo and ends at the last, never overshooting
+  function layout(){
+    if(!rail||!fill||!items.length) return;
+    var vertical=window.innerWidth<=900;
+    var c=centres(), a=c[0], z=c[c.length-1], span=Math.max(z-a,0);
+    var first=items[0].querySelector('.rm-node');
+    var reached=shown?Math.max(c[sel]-a,0):0;
+    if(vertical){
+      var x=items[0].offsetLeft + first.offsetLeft + first.offsetWidth/2 - 1;
+      rail.style.left=fill.style.left=x+'px';
+      rail.style.top=fill.style.top=a+'px';
+      rail.style.width=fill.style.width='2px';
+      rail.style.height=span+'px';
+      fill.style.height=reached+'px';
+    }else{
+      var y=items[0].offsetTop + first.offsetTop + first.offsetHeight/2 - 1;
+      rail.style.top=fill.style.top=y+'px';
+      rail.style.left=fill.style.left=a+'px';
+      rail.style.height=fill.style.height='2px';
+      rail.style.width=span+'px';
+      fill.style.width=reached+'px';
+    }
+  }
+
+  function select(i,focus){
     if(i<0||i>=items.length) return;
     sel=i;
     rm.classList.add('ready');
     items.forEach(function(it,n){
       it.classList.toggle('sel',n===i);
+      it.classList.toggle('done',n<=i);          // pipe fills up to here
       var b=it.querySelector('.rm-badge');
       if(b) b.setAttribute('aria-pressed',n===i?'true':'false');
     });
     panes.forEach(function(pn,n){ pn.classList.toggle('on',n===i); });
-    // progress line stops at the selected station's centre
-    rm.style.setProperty('--fill',((i+0.5)/items.length*100).toFixed(2)+'%');
-    if(scroll){
+    layout();
+    if(focus){
       var b=items[i].querySelector('.rm-badge');
       if(b&&b.focus) b.focus({preventScroll:true});
     }
@@ -1521,6 +1709,42 @@ render(); drawSpark();
   });
 
   select(sel);
+  layout();
+
+  // draw the fill when the section first scrolls into view
+  var drawn=false;
+  var rio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&!drawn){ drawn=true; shown=true; layout(); rio.disconnect(); }
+    });
+  },{threshold:.15});
+  rio.observe(rm);
+
+  var rt=null;
+  window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(layout,120); },{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
+})();
+
+/* ---------- pointer drives the ambient liquid (no follower element) ---------- */
+(function(){
+  if(reduce||!mq('(pointer:fine)')) return;
+  var layers=[].slice.call(document.querySelectorAll('.liquid'));
+  if(!layers.length) return;
+  // each layer drifts a different distance, so they slide against each other
+  var depth=[42,26,34,20];
+  layers.forEach(function(l,i){ l.style.transition='transform 1.6s cubic-bezier(.16,1,.3,1)'; l.dataset.d=depth[i%depth.length]; });
+  var tick=false;
+  window.addEventListener('mousemove',function(e){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){
+      var nx=e.clientX/window.innerWidth-0.5, ny=e.clientY/window.innerHeight-0.5;
+      layers.forEach(function(l){
+        var d=+l.dataset.d;
+        l.style.transform='translate3d('+(nx*d).toFixed(1)+'px,'+(ny*d*0.72).toFixed(1)+'px,0)';
+      });
+      tick=false;
+    });
+  },{passive:true});
 })();
 
 /* ---------- scroll progress ---------- */
