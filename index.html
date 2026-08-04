@@ -12,6 +12,19 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- ============================================================
+     GOOGLE ANALYTICS 4
+     TO ACTIVATE: analytics.google.com -> Admin -> Create property -> Web data
+     stream for your site URL. Copy the Measurement ID (looks like G-ABC123XYZ)
+     and replace BOTH instances of G-XXXXXXXXXX below. Inert until you do.
+     ============================================================ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -305,7 +318,7 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 @media(max-width:760px){.pillars{grid-template-columns:1fr}}
 
 /* ============================================================
-   SELECTED WORK — stacked portrait deck
+   SELECTED WORK · stacked portrait deck
    ============================================================ */
 .deck{position:relative;padding:0 var(--pad)}
 .deck-stage{
@@ -680,7 +693,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 
 @media(max-width:760px){
   /* backdrop-filter is costly on phones, so it's off here. But these surfaces were
-     only ~5% white — the blur WAS the surface. Without it they render near-invisible,
+     only ~5% white. The blur WAS the surface. Without it they render near-invisible,
      which on the stacked deck meant three transparent cards overlapping. Give every
      one of them a real fill. */
   .pillar,.rm-card,.rm-detail,.dcard,.demo,.tile,.rm-badge,.btn.ghost,.rm-site,.init-list,.wk button,.fm,.seg,.deck-arrow{
@@ -784,8 +797,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
     <div class="hero-copy">
       <h1 class="rv">I take on the problems founders <span class="grad">don't have time to own</span>.</h1>
       <p class="hero-sub rv">
-        Five years turning ambiguity into operating systems that run without me.
-        Most recently <b>Founder's Office at Praan Health</b>, where almost nothing I shipped existed before I arrived.
+        Five years of it. Most recently in the <b>Founder's Office at Praan Health</b>, where most of
+        what I shipped didn't exist before I got there. Before that, four years at Ditto running ops at 7,000 leads a week.
       </p>
       <div class="hero-meta rv" aria-hidden="true">
         <span class="fm">Bangalore, IN</span>
@@ -827,25 +840,25 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <article class="pillar rv">
         <div class="ix">01</div>
         <h3>0-to-1 systems architecture</h3>
-        <p>The scaffolding a function needs before it can scale: taxonomies, SOPs, governance, data definitions. The unglamorous layer that decides whether the next twenty hires are productive or lost.</p>
+        <p>Taxonomies, SOPs, governance, data definitions. Dull to write. Also the reason the next twenty hires either land or flounder.</p>
         <ul><li>SOP design</li><li>Governance</li><li>Metric stacks</li><li>Vendor ops</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">02</div>
         <h3>Revenue &amp; funnel operations</h3>
-        <p>Finding revenue already sitting inside the business (dormant pipelines, unasked referrals, churn with fixable reasons), then building machinery to convert it repeatedly.</p>
+        <p>Most companies are sitting on revenue they already paid for. Dormant leads, referrals nobody asked for, churn with a fixable reason behind it. I go find it, then build something that keeps finding it.</p>
         <ul><li>R2 &amp; R3 engines</li><li>Renewal drives</li><li>Lead retapping</li><li>Attribution</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">03</div>
         <h3>Low-code &amp; AI engineering</h3>
-        <p>I'm not an engineer, and I stopped waiting for one. Apps Script, HTML web apps and LLM APIs cover most internal tooling, and two days beats a four-sprint queue.</p>
+        <p>I'm not an engineer. I got tired of waiting for one. Apps Script and a single HTML file cover more internal tooling than people expect, and two days beats sitting in a four-sprint queue.</p>
         <ul><li>Apps Script</li><li>Claude API</li><li>Webhooks</li><li>Auto-reporting</li></ul>
       </article>
       <article class="pillar rv">
         <div class="ix">04</div>
         <h3>Executive operating cadence</h3>
-        <p>The rhythm founders actually decide on: daily FTD snapshots, weekly business reviews, initiative accountability. Eight scattered workstreams into one page read in four minutes.</p>
+        <p>Daily FTD snapshots, weekly business reviews, a name against every initiative. Eight workstreams that used to live in eight places, on one page.</p>
         <ul><li>WBR design</li><li>FTD tracking</li><li>Founder advisory</li><li>Dashboards</li></ul>
       </article>
     </div>
@@ -858,7 +871,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
     <div class="sec-head rv">
       <div class="eyebrow">Selected work</div>
       <h2><span class="liq">5</span> builds, in detail</h2>
-      <p class="lead">Each began as a sentence in a founder's message. Each ended as a system with an owner and a number attached.</p>
+      <p class="lead">Most of these started as a line in someone's message. One of them I argued my way into.</p>
     </div>
   </div>
 
@@ -871,8 +884,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <h3>A referral engine with four channels and honest attribution</h3>
           <div class="dc-org">Praan Health · Project R3VOLUTION</div>
-          <p>I was hired to execute front-line retention. Three weeks in, the mandate was clearly wrong: no shared definition of a referral, no way to tell which channel produced revenue. So I renegotiated the scope. Stop being the front line, build what the front line runs on.</p>
-          <ul><li><b>A four-channel taxonomy</b> that was mutually exclusive, which forced hard calls about who owns a referral arriving two ways.</li><li><b>An attribution stack</b> on top, so every rupee traced to a channel and every channel had a cost-to-serve.</li><li><b>A pilot-call motion</b> kept deliberately small, so the logic was validated before it was automated.</li></ul>
+          <p>I was hired to work front-line retention. Three weeks in I could tell the brief was wrong. Nobody agreed on what counted as a referral, and there was no way to see which channel had produced what. So I went back and asked to change the job: stop working the front line, build the thing the front line runs on.</p>
+          <ul><li><b>Four channels, defined so they could not overlap.</b> Sounds trivial. It was not. Two people can both claim the same referral and both be right.</li><li><b>A referral link per member and per sponsor</b>, coordinator baked into the URL. Attribution happened when someone clicked, instead of being argued about at month end.</li><li><b>Pilot calls, about 15 a week</b>, kept small on purpose. I wanted to be wrong in front of 15 people, not 400.</li></ul>
           <div class="dc-out"><div class="dc-res"><span>Renewal drive</span><span class="v up">₹30L+</span></div><div class="dc-res"><span>Peak referral week</span><span class="v up">₹3L+</span></div><div class="dc-res"><span>Pilot calls</span><span class="v">₹52k / wk</span></div><div class="dc-res"><span>Channels live</span><span class="v">4</span></div></div>
         </article>
         <article class="dcard" data-i="1" aria-label="A WhatsApp community that became a revenue channel">
@@ -882,8 +895,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <h3>A WhatsApp community that became a revenue channel</h3>
           <div class="dc-org">Praan Health · 0-to-1 build</div>
-          <p>A few hundred people in one unmoderated group, and an open question: is community a real channel or a nice-to-have?</p>
-          <ul><li><b>Segmented before scaling.</b> One group of 2,500 is a broadcast list nobody reads. Five communities across 21 groups kept conversations dense enough that people replied.</li><li><b>Instrumented for attribution</b> from day one, wired into the same four-channel taxonomy. Without that, community activity is a vanity metric.</li><li><b>Documented and handed over</b>, which is the actual test of whether something was built or just run.</li></ul>
+          <p>A few hundred people in one WhatsApp group nobody moderated. The question I got handed was whether community was a real channel or just something we said we had.</p>
+          <ul><li><b>Split it before growing it.</b> One group of 2,500 is a broadcast list. Five communities across 21 groups kept threads small enough that people actually replied.</li><li><b>Put it on the same referral tracking as everything else</b> from day one. Otherwise community numbers are just numbers.</li><li><b>Wrote it down and handed it over.</b> It did 25+ leads and ₹50k+ in its first week.</li></ul>
           <div class="dc-out"><div class="dc-res"><span>Members</span><span class="v up">500 → 2,500+</span></div><div class="dc-res"><span>Communities / groups</span><span class="v">5 / 21</span></div><div class="dc-res"><span>Revenue, first week</span><span class="v up">₹50k+</span></div><div class="dc-res"><span>First referral</span><span class="v">₹35k</span></div></div>
         </article>
         <article class="dcard" data-i="2" aria-label="Member Experience from zero: seven workstreams, one data model">
@@ -893,8 +906,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <h3>Member Experience from zero: seven workstreams, one data model</h3>
           <div class="dc-org">Praan Health · Governance &amp; logistics</div>
-          <p>Seven workstreams, seven ways of recording what happened, and no way to answer whether we were delivering the experience we sold.</p>
-          <ul><li><b>A common MX data model</b> across all seven workstreams. Prerequisite for everything else, and the least visible.</li><li><b>SOPs with an audit mechanism.</b> An SOP without a compliance check is a suggestion. We held 92%, and the 8% gap showed which processes were badly designed rather than badly followed.</li><li><b>The Welcome Kit pipeline, end to end</b>, scaled to a 500-box MOQ with ~100 kits out for the June cohort.</li></ul>
+          <p>Seven workstreams, seven different ways of writing down what happened. No way to answer whether we were delivering what we had sold.</p>
+          <ul><li><b>One data model across all seven.</b> Least visible thing I did there. Everything else sat on top of it.</li><li><b>SOPs with a check attached.</b> An SOP nobody audits is a suggestion. We sat at 92%, and the 8% that kept slipping told us which processes were badly designed rather than badly followed.</li><li><b>The welcome kit pipeline</b>, enrollment through to a Wednesday dispatch list. 500-box minimum order, about 100 kits out for the June cohort.</li></ul>
           <div class="dc-out"><div class="dc-res"><span>Workstreams governed</span><span class="v">7</span></div><div class="dc-res"><span>SOP compliance</span><span class="v up">92%</span></div><div class="dc-res"><span>Welcome kit MOQ</span><span class="v">500 boxes</span></div><div class="dc-res"><span>WoW reporting</span><span class="v up">Automated</span></div></div>
         </article>
         <article class="dcard" data-i="3" aria-label="The R2 engine, and 5,000 dormant leads brought back">
@@ -904,8 +917,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <h3>The R2 engine, and 5,000 dormant leads brought back</h3>
           <div class="dc-org">Ditto Insurance · Business Operations · 4 years</div>
-          <p>Daily lead allotment across 7,000+ leads a week. At that volume small structural improvements compound, and so do small structural failures.</p>
-          <ul><li><b>R2, reviews and referrals</b>, scaled to a 14,000+ base at 4.9★, roughly 5% of total business. The insight: they are the same asset asked for at two different moments.</li><li><b>Lead retapping.</b> Most dead leads are not dead, they are badly timed. 5,000+ revived, adding 2% of company revenue in six months.</li><li><b>+20% funnel hygiene</b>, which is what stopped the dormant pool refilling at the same rate.</li></ul>
+          <p>7,000+ leads a week going out to advisors. At that volume a small improvement compounds, and so does a small mistake.</p>
+          <ul><li><b>R2, reviews and referrals.</b> 14,000+ at 4.9★, around 5% of total business. They turned out to be the same ask at two different moments, so I ran one system for both.</li><li><b>Retapping.</b> Most dead leads are not dead, they are badly timed. I wanted that tested properly rather than assumed. 5,000+ came back, worth 2% of company revenue in six months.</li><li><b>+20% funnel hygiene</b>, which is what stopped the pool refilling as fast as we drained it.</li></ul>
           <div class="dc-out"><div class="dc-res"><span>Review base</span><span class="v up">14,000+ @ 4.9★</span></div><div class="dc-res"><span>Leads revived</span><span class="v up">5,000+</span></div><div class="dc-res"><span>Funnel hygiene</span><span class="v up">+20%</span></div><div class="dc-res"><span>Onboarding ramp</span><span class="v up">−25%</span></div></div>
         </article>
         <article class="dcard" data-i="4" aria-label="Offline growth: four pilots, and the cheapest one won">
@@ -915,8 +928,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           </div>
           <h3>Offline growth: four pilots, and the cheapest one won</h3>
           <div class="dc-org">Praan Health · Growth experiments</div>
-          <p>Find demand that does not come from paid acquisition. Four pilots in parallel, each scoped small enough to kill quickly and instrumented well enough to compare on the same terms.</p>
-          <ul><li><b>Warm leads reachout: ₹1.1L.</b> Best return per rupee by a wide margin, because the audience already knew us.</li><li><b>Society activations and health camps: ₹40k+</b> from 12 high-intent leads. Lower volume, far higher intent.</li><li>The pilots said the same thing three ways: <b>proximity beats reach</b>. That is a budget-allocation argument, not a marketing opinion.</li></ul>
+          <p>Find demand that does not come from paid acquisition. I ran four pilots at once, each small enough to kill and measured the same way so they could be compared.</p>
+          <ul><li><b>Warm leads: ₹1.1L, two conversions.</b> Best return per rupee by a distance, because these people already knew us.</li><li><b>Society activations and health camps: ₹40k+</b> from 12 leads. Low volume, much higher intent.</li><li>All four said the same thing. <b>Proximity beats reach.</b> An audience that already knows you converts at a multiple of one that does not, and that is a budgeting decision rather than a marketing opinion.</li></ul>
           <div class="dc-out"><div class="dc-res"><span>Warm leads</span><span class="v up">₹1.1L</span></div><div class="dc-res"><span>Engagement calls</span><span class="v up">₹80k</span></div><div class="dc-res"><span>Activations</span><span class="v up">₹40k+</span></div><div class="dc-res"><span>Recommendation</span><span class="v">2 scale, 2 hold</span></div></div>
         </article>
     </div>
@@ -939,13 +952,14 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">Automation Lab</div>
-      <h2>Two systems I actually built</h2>
-      <p class="lead">I can't publish my employer's sheets. So one is rebuilt here on synthetic data, and one is diagrammed straight from its source code.</p>
+      <h2>Three things I built</h2>
+      <p class="lead">I can't publish my employer's sheets, so none of this is live data. One is rebuilt on made-up numbers, one is drawn from its own source code, and one is mine.</p>
     </div>
 
     <div class="tabs rv" role="tablist">
       <button class="tab on" data-tab="t1" role="tab">WBR command centre</button>
       <button class="tab" data-tab="t2" role="tab">R3 engagement tracker</button>
+      <button class="tab" data-tab="t3" role="tab">GIFTS · finance app</button>
     </div>
 
     <!-- ===== WBR ===== -->
@@ -1063,6 +1077,47 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       </div>
       <p class="dg-cap" style="border:0;padding-top:14px">A projection, not history. It's seeded with the real first week the community produced (<b>25+ leads, ₹50k+</b>) and models the one mechanic the tracker makes possible: every converted member carries their own referral link, so each cycle seeds the next. Conversion rate, referrals per member and ticket size are yours to set.</p>
     </div>
+
+    <!-- ===== GIFTS ===== -->
+    <div class="panel rv" id="t3" role="tabpanel">
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 900 268" role="img" aria-label="GIFTS architecture">
+          <style>
+            .g{fill:#141419;stroke:#22222B;stroke-width:1;rx:9}
+            .ga{fill:#15142B;stroke:#7C6CFF;stroke-width:1;rx:9}
+            .gg{fill:#0F1E17;stroke:#1F5A3C;stroke-width:1;rx:9}
+            .gw{fill:#1E1913;stroke:#5A4520;stroke-width:1;rx:9}
+            .gl{fill:#EDEDEA;font-family:'Inter',sans-serif;font-size:12px;font-weight:500}
+            .gs{fill:#8A8A95;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.05em}
+            .gk{stroke:#4A4A56;stroke-width:1.2;fill:none}.gka{stroke:#7C6CFF;stroke-width:1.2;fill:none}
+            .gw2{fill:#63636E;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.13em}
+          </style>
+          <text class="gw2" x="14" y="20">STACK</text>
+          <text class="gw2" x="14" y="148">WHAT IT DOES</text>
+          <line x1="0" y1="126" x2="900" y2="126" stroke="#1D1D25"/>
+
+          <rect class="ga" x="18" y="34" width="176" height="60"/><text class="gl" x="34" y="58">One HTML file</text><text class="gs" x="34" y="75">NO FRAMEWORK · NO BUILD STEP</text>
+          <rect class="ga" x="248" y="34" width="176" height="60"/><text class="gl" x="264" y="58">Apps Script web app</text><text class="gs" x="264" y="75">TOKEN AUTH</text>
+          <rect class="gg" x="478" y="34" width="164" height="60"/><text class="gl" x="494" y="58">Google Sheet</text><text class="gs" x="494" y="75">ONE LEDGER PER PROFILE</text>
+          <rect class="gw" x="696" y="34" width="188" height="60"/><text class="gl" x="712" y="58">Demo fallback</text><text class="gs" x="712" y="75">MOCK DATA IF NO BACKEND</text>
+
+          <rect class="g" x="18" y="168" width="200" height="60"/><text class="gl" x="34" y="192">Dashboard</text><text class="gs" x="34" y="209">7 KPIS · CARD UTILISATION</text>
+          <rect class="g" x="248" y="168" width="176" height="60"/><text class="gl" x="264" y="192">Add / edit ledger</text><text class="gs" x="264" y="209">TYPE · ACCOUNT · CATEGORY</text>
+          <rect class="g" x="452" y="168" width="190" height="60"/><text class="gl" x="468" y="192">Statements</text><text class="gs" x="468" y="209">FILTER → PDF · CSV</text>
+          <rect class="ga" x="672" y="168" width="212" height="60"/><text class="gl" x="688" y="192">GARV, the assistant</text><text class="gs" x="688" y="209">CONTEXT TIPS · SPEECH SYNTHESIS</text>
+
+          <path class="gka" d="M194 64 L248 64" marker-end="url(#ar2)"/>
+          <path class="gka" d="M424 64 L478 64" marker-end="url(#ar2)"/>
+          <path class="gk" d="M642 64 L696 64" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+          <path class="gk" d="M106 94 L106 168" marker-end="url(#ar)"/>
+          <path class="gk" d="M336 94 L336 168" marker-end="url(#ar)"/>
+          <path class="gk" d="M547 94 L547 168" marker-end="url(#ar)"/>
+          <path class="gk" d="M778 94 L778 168" marker-end="url(#ar)"/>
+        </svg>
+        <div class="dg-cap"><b>GIFTS, a personal finance app I built and sell.</b> One HTML file, no framework, no build step, talking to a Google Apps Script backend with a separate Sheet per profile. Seven KPIs, credit utilisation banded at 30% and 70%, a statements view that filters and exports to branded PDF or CSV.
+        <br><br>Two decisions I like. The app checks whether its API URL points at Apps Script, and if it doesn't, it quietly swaps to mock data, so the whole thing demos with no backend at all. And GARV, the assistant, isn't a chatbot. It watches which view you're on, says something useful, and speaks it out loud through the browser's speech synthesis. Fourteen day trial, then ₹199 a month or ₹1,499 a year.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1074,7 +1129,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
     <div class="sec-head rv">
       <div class="eyebrow">The path</div>
       <h2><span class="grad">Five</span> years, <span class="grad">three</span> companies, <span class="grad">one</span> job description</h2>
-      <p class="lead">The titles changed. The work didn't: find what nobody owns, build the system, hand it over, repeat.</p>
+      <p class="lead">The titles changed. The job didn't.</p>
     </div>
 
     <div class="roadmap rv" id="roadmap">
@@ -1084,7 +1139,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-yr"><span>2018 – 2021</span><span class="dur">3 yrs</span></div>
           <h3>BBA, Finance &amp; Intl. Business</h3>
           <div class="co">Christ University</div>
-          <p>Where the habit of reaching for unit economics first came from.</p>
+          <p>Where the habit of opening a spreadsheet before a strategy deck started.</p>
           <div class="rm-chips"><span class="chip">Finance</span><span class="chip">Intl. Business</span></div>
         </div>
         <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="0" aria-label="Christ University" title="Christ University" aria-pressed="false">
@@ -1097,7 +1152,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-yr"><span>2021 – 2025</span><span class="dur">3 yrs 10 mo</span></div>
           <h3>Manager, Business Operations</h3>
           <div class="co">Ditto Insurance</div>
-          <p>Ops at 7,000+ leads a week, and the revenue already sitting inside it.</p>
+          <p>Ops at 7,000+ leads a week, and the revenue already sitting in it.</p>
           <div class="rm-chips"><span class="chip hl">14,000+ reviews</span><span class="chip hl">5,000+ revived</span></div>
         </div>
         <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="1" aria-label="Ditto Insurance" title="Ditto Insurance" aria-pressed="false">
@@ -1123,7 +1178,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-yr"><span>Nov 2025 – May 2026</span><span class="dur">7 mo</span></div>
           <h3>Founder's Office</h3>
           <div class="co">Praan Health</div>
-          <p>R3 systems, Member Experience and Community, reporting to founders.</p>
+          <p>R3, Member Experience and Community. Reported to the founders.</p>
           <div class="rm-chips"><span class="chip hl">₹30L+ drive</span><span class="chip hl">₹3L+ peak week</span></div>
         </div>
         <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="3" aria-label="Praan Health" title="Praan Health" aria-pressed="false">
@@ -1146,7 +1201,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Bachelor of Business Administration, specialising in Finance and International Business.</li><li>The grounding that makes me open a spreadsheet before opening a strategy deck.</li></ul>
+          <ul><li>BBA, Finance and International Business.</li><li>Three years of being taught to check the maths before the story. It stuck.</li></ul>
         </div>
         <div class="rm-pane" data-pane="1">
           <div class="rm-pane-h">
@@ -1158,7 +1213,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Ran daily lead allotment across <b>7,000+ leads a week</b> and lifted funnel hygiene <b>20%</b>.</li><li>Built the Reviews &amp; Referrals engine to a <b>14,000+ base at 4.9★</b>, roughly <b>5% of total business</b>.</li><li>Revived <b>5,000+ dormant leads</b>, adding <b>2% of company revenue</b> in six months.</li><li>Cut advisor onboarding ramp <b>25%</b> and processed 3,000+ feedback records into VoC insight.</li></ul>
+          <ul><li>Ran daily lead allotment at <b>7,000+ a week</b> and lifted funnel hygiene <b>20%</b>.</li><li>Built the Reviews &amp; Referrals engine to a <b>14,000+ base at 4.9★</b>, roughly <b>5% of total business</b>.</li><li>Revived <b>5,000+ dormant leads</b>, adding <b>2% of company revenue</b> in six months.</li><li>Cut advisor onboarding ramp <b>25%</b>. Put 3,000+ feedback records into a shape training could use.</li></ul>
         </div>
         <div class="rm-pane" data-pane="2">
           <div class="rm-pane-h">
@@ -1170,7 +1225,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Designed B2C operations from zero: funnel architecture, QA frameworks and advisor enablement.</li><li>Led an integrated team across Engagement, Quality, Training and Operations against shared KPIs.</li><li>Laid the first B2B operational structures, including insurer relationships and enterprise workflows.</li></ul>
+          <ul><li>Built B2C operations from nothing. Funnel, QA, advisor enablement.</li><li>Ran one team across Engagement, Quality, Training and Operations on shared numbers.</li><li>Set up the first B2B side of it, insurer relationships included.</li></ul>
         </div>
         <div class="rm-pane" data-pane="3">
           <div class="rm-pane-h">
@@ -1182,7 +1237,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Architected <b>Project R3VOLUTION</b>, a four-channel referral engine that peaked at <b>₹3L+ in a single week</b>.</li><li>Designed and ran a renewal drive that closed <b>₹30L+</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b>, holding <b>92% SOP compliance</b>.</li></ul>
+          <ul><li>Built <b>Project R3VOLUTION</b>, a four-channel referral engine. Best week was <b>₹3L+</b>.</li><li>Designed and ran a renewal drive that closed <b>₹30L+</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b> and held <b>92% SOP compliance</b>.</li></ul>
         </div>
     </div>
   </div>
@@ -1200,7 +1255,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       <div class="final-copy">
         <div class="eyebrow rv">The unowned problem</div>
         <h2 class="rv">Every company has one.<br><span class="grad">What's yours?</span></h2>
-        <p class="rv">Every build on this page started the same way: a problem sitting between two teams, owned by neither, until someone finally handed it over. If that sounds familiar, I'd like to hear about it.</p>
+        <p class="rv">Everything on this page started in the same place. Something falling between two teams with nobody's name on it, until someone finally handed it over. If you've got one of those, I'd like to hear about it.</p>
         <div class="final-logo-m rv"><img src="logo.png" alt="Gourav Thadani"></div>
         <div class="rv">
           <a class="btn" href="https://cal.com/thadani-g/chatwithgt" target="_blank" rel="noopener">
@@ -1722,6 +1777,35 @@ render(); drawSpark();
         l.style.transform='translate3d('+(nx*d).toFixed(1)+'px,'+(ny*d*0.72).toFixed(1)+'px,0)';
       });
       tick=false;
+    });
+  },{passive:true});
+})();
+
+/* ---------- outbound tracking: pageviews alone don't tell you much ---------- */
+(function(){
+  if(typeof gtag!=='function') return;
+  var track=[
+    ['a[href*="cal.com"]',        'book_call'],
+    ['a[href$="resume.pdf"]',     'resume_download'],
+    ['a[href*="linkedin.com"]',   'linkedin_click'],
+    ['a[href^="mailto:"]',        'email_click'],
+    ['.rm-site',                  'company_site_click']
+  ];
+  track.forEach(function(pair){
+    document.querySelectorAll(pair[0]).forEach(function(a){
+      a.addEventListener('click',function(){
+        try{ gtag('event',pair[1],{link_url:a.href,link_text:(a.textContent||'').trim().slice(0,60)}); }catch(e){}
+      });
+    });
+  });
+  // how far down people actually get
+  var marks=[25,50,75,100], hit={};
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(h<=0) return;
+    var pct=Math.min(100,Math.round(window.scrollY/h*100));
+    marks.forEach(function(m){
+      if(pct>=m && !hit[m]){ hit[m]=1; try{ gtag('event','scroll_depth',{percent:m}); }catch(e){} }
     });
   },{passive:true});
 })();
