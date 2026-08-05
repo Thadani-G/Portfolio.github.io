@@ -16,7 +16,7 @@
      GOOGLE ANALYTICS 4
      TO ACTIVATE: analytics.google.com -> Admin -> Create property -> Web data
      stream for your site URL. Copy the Measurement ID (looks like G-ABC123XYZ)
-     and replace BOTH instances of G-XXXXXXXXXX below. Inert until you do.
+     and replace BOTH instances of G-VMK9SR00X5 below. Inert until you do.
      ============================================================ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VMK9SR00X5"></script>
 <script>
@@ -477,6 +477,66 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .seg button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:500;padding:8px 16px;border-radius:999px;transition:.35s var(--ez)}
 .seg button:hover{color:var(--tx)}
 .seg button.on{background:var(--tx);color:var(--bg)}
+
+
+/* ============================================================
+   GIFTS MINI DEMO
+   Light UI inside the dark page. Tokens copied from the real app:
+   bg #FBFBF9 · card #FFF · ink #0A0A0A · yellow #FFC400 · orange #FF6A00 · radius 16
+   ============================================================ */
+.gifts{
+  --g-bg:#FBFBF9;--g-card:#FFF;--g-ink:#0A0A0A;--g-mut:#6B6B6B;--g-faint:#9A9A9A;
+  --g-line:#ECECEC;--g-line2:#E2E2E0;--g-yellow:#FFC400;--g-yellowd:#B98900;--g-orange:#FF6A00;--g-oranged:#D93900;
+  background:var(--g-bg);color:var(--g-ink);border-radius:14px;overflow:hidden;position:relative;
+  border:1px solid #23232B;box-shadow:0 30px 70px -34px rgba(0,0,0,.9);
+  font-family:var(--sans);
+}
+.g-top{display:flex;align-items:center;gap:14px;padding:11px 16px;background:rgba(251,251,249,.88);border-bottom:1px solid var(--g-line)}
+.g-lock{display:flex;align-items:center;gap:10px}
+.g-wm{font-weight:800;letter-spacing:.2em;font-size:17px;line-height:1}
+.g-tl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--g-faint);margin-top:3px;font-weight:600}
+.g-div{width:1px;height:26px;background:var(--g-line2)}
+.g-months{margin-left:auto;display:flex;gap:5px}
+.g-months button{border:1px solid var(--g-line2);background:#fff;color:var(--g-mut);font-size:11px;font-weight:600;padding:6px 11px;border-radius:8px;transition:.2s}
+.g-months button.on{background:var(--g-ink);color:#fff;border-color:var(--g-ink)}
+.g-body{padding:16px;display:grid;gap:14px}
+.g-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g-kpi{background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:14px;border-top:3px solid var(--g-line2)}
+.g-kpi.em{border-top-color:var(--g-ink)}
+.g-kpi.burg{border-top-color:var(--g-orange)}
+.g-kpi.gold{border-top-color:var(--g-yellow)}
+.g-kpi.pur{border-top-color:var(--g-faint)}
+.g-kpi .l{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--g-mut);font-weight:600}
+.g-kpi .v{font-size:21px;font-weight:800;margin-top:7px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.g-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.g-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:15px}
+.g-h{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--g-mut);font-weight:700;margin-bottom:11px}
+.g-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.g-tbl th,.g-tbl td{padding:8px 6px;border-bottom:1px solid var(--g-line);text-align:left}
+.g-tbl th{color:var(--g-mut);font-weight:700;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.g-tbl td.r,.g-tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.g-tbl tr:last-child td{border-bottom:0}
+.g-acct{display:flex;align-items:center;gap:8px}
+.g-ico{width:22px;height:22px;border-radius:6px;flex:none;color:#fff;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.g-ok{color:var(--g-mut)}.g-warn{color:var(--g-yellowd);font-weight:700}.g-bad{color:var(--g-oranged);font-weight:700}
+.g-bars{display:grid;gap:9px}
+.g-bar{display:grid;grid-template-columns:74px 1fr 62px;align-items:center;gap:9px;font-size:11.5px}
+.g-bar i{display:block;height:7px;border-radius:4px;background:var(--g-ink);opacity:.85}
+.g-bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--g-mut)}
+.g-garv{position:absolute;right:14px;bottom:12px;display:flex;align-items:flex-end;gap:9px;z-index:5}
+.g-cap{max-width:216px;padding:10px 13px;font-size:11.5px;line-height:1.45;border-radius:16px 16px 16px 4px;background:#fff;border:1px solid var(--g-line2);box-shadow:0 8px 22px -12px rgba(0,0,0,.35)}
+.g-cap .who{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--g-yellowd);font-weight:800;margin-bottom:3px}
+.g-fig{width:46px;height:46px;border-radius:50%;flex:none;cursor:pointer;border:2px solid #fff;
+  background:radial-gradient(circle at 34% 30%,#FFD866,#FFC400 45%,#FF6A00);
+  box-shadow:0 8px 18px -6px rgba(255,106,0,.5);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;color:#5A3A00;animation:gfloat 5.5s ease-in-out infinite}
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:820px){
+  .g-kpis{grid-template-columns:repeat(2,1fr)}
+  .g-cols{grid-template-columns:1fr}
+  .g-garv{position:static;margin-top:4px;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.g-fig{animation:none}}
 
 /* ============================================================
    ROADMAP  (interactive)
@@ -1117,6 +1177,43 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
         <div class="dg-cap"><b>GIFTS, a personal finance app I built and sell.</b> One HTML file, no framework, no build step, talking to a Google Apps Script backend with a separate Sheet per profile. Seven KPIs, credit utilisation banded at 30% and 70%, a statements view that filters and exports to branded PDF or CSV.
         <br><br>Two decisions I like. The app checks whether its API URL points at Apps Script, and if it doesn't, it quietly swaps to mock data, so the whole thing demos with no backend at all. And GARV, the assistant, isn't a chatbot. It watches which view you're on, says something useful, and speaks it out loud through the browser's speech synthesis. Fourteen day trial, then ₹199 a month or ₹1,499 a year.</div>
       </div>
+
+      <div class="demo" style="margin-top:22px">
+        <div class="demo-bar">
+          <div class="t">GIFTS · <b>dashboard, cut down</b></div>
+          <div class="live"><i></i> Interactive</div>
+        </div>
+        <div class="demo-body" style="padding:0">
+          <div class="gifts" id="gifts">
+            <div class="g-top">
+              <div class="g-lock">
+                <div><div class="g-wm">GIFTS</div><div class="g-tl">Financial Tracking</div></div>
+              </div>
+              <div class="g-div"></div>
+              <div style="font-size:11.5px;color:#6B6B6B">Demo profile</div>
+              <div class="g-months" id="gMonths"></div>
+            </div>
+            <div class="g-body">
+              <div class="g-kpis" id="gKpis"></div>
+              <div class="g-cols">
+                <div class="g-card">
+                  <div class="g-h">Card health</div>
+                  <table class="g-tbl"><thead><tr><th>Card</th><th class="r">Outstanding</th><th class="r">Limit</th><th class="r">Util</th></tr></thead><tbody id="gCards"></tbody></table>
+                </div>
+                <div class="g-card">
+                  <div class="g-h">Where it went</div>
+                  <div class="g-bars" id="gSpend"></div>
+                </div>
+              </div>
+            </div>
+            <div class="g-garv">
+              <div class="g-cap" id="gCap"><div class="who">GARV</div><span id="gCapTxt">This is your money at a glance. Change the month up top and I recompute income, expense, net worth and card health.</span></div>
+              <div class="g-fig" id="gFig" title="GARV">G</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="dg-cap" style="border:0;padding-top:14px">A cut-down build of the real dashboard, same tokens and the same KPI logic, running on invented numbers. The full app adds add/edit, statement filtering, PDF and CSV export, and GARV speaking out loud. <b>Card utilisation bands at 30% and 70%</b>, which is the one number I check first.</p>
     </div>
   </div>
 </section>
@@ -1175,7 +1272,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
       </div>
       <div class="rm-item now" data-i="3">
         <div class="rm-card">
-          <div class="rm-yr"><span>Nov 2025 – May 2026</span><span class="dur">7 mo</span></div>
+          <div class="rm-yr"><span>Jan 2026 – Aug 2026</span><span class="dur">7 mo</span></div>
           <h3>Founder's Office</h3>
           <div class="co">Praan Health</div>
           <p>R3, Member Experience and Community. Reported to the founders.</p>
@@ -1231,7 +1328,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <div class="rm-pane-h">
             <div>
               <h3>Founder's Office</h3>
-              <div class="co">Praan Health · Nov 2025 – May 2026</div>
+              <div class="co">Praan Health · Jan 2026 – Aug 2026</div>
             </div>
             <a class="rm-site" href="https://www.praan.health/" target="_blank" rel="noopener">praan.health
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
@@ -1266,7 +1363,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
         <div class="cta-alt rv">
           <a href="https://www.linkedin.com/in/connectwithgourav/" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3.6 1.5a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM.9 14.5h5.4V6.6H.9v7.9zM8.7 6.6v7.9h5.4v-4.3c0-2.3-2.7-2.1-2.7 0v4.3h-2.7z"/></svg>LinkedIn</a>
-          <a href="resume.pdf" target="_blank" rel="noopener">
+          <a href="GT%20ResumeG.pdf" target="_blank" rel="noopener">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v9M4.5 7.5 8 11l3.5-3.5M2 13.5h12"/></svg>Résumé</a>
           <a href="mailto:connectwithgrv@gmail.com">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.5L14 4"/></svg>connectwithgrv@gmail.com</a>
@@ -1781,12 +1878,99 @@ render(); drawSpark();
   },{passive:true});
 })();
 
+/* ============================================================
+   GIFTS MINI DEMO
+   Same KPI maths and the same 30/70 utilisation bands as the real app.
+   Numbers are invented; the account names and card limits are the real ones.
+   ============================================================ */
+(function(){
+  var host=document.getElementById('gifts'); if(!host) return;
+  var money=function(n){return '₹'+Math.round(Number(n)||0).toLocaleString('en-IN');};
+  var pct=function(n){return (Number(n)*100).toFixed(1)+'%';};
+
+  var BANK={'HDFC Swiggy':'#FC8019','HSBC Live+':'#B00016','IDFC First':'#9C1D26'};
+  var LIMIT={'HDFC Swiggy':266000,'HSBC Live+':27000,'IDFC First':12000};
+  var ABBR ={'HDFC Swiggy':'SW','HSBC Live+':'H+','IDFC First':'ID'};
+
+  var M={
+    'Jun': {income:412000,expense:238400,invested:96000,netWorth:1284000,
+            cards:{'HDFC Swiggy':41200,'HSBC Live+':9800,'IDFC First':2100},
+            spend:[['Rent',86000],['Food',41200],['Travel',28600],['Health',22400],['Other',60200]]},
+    'Jul': {income:412000,expense:301700,invested:72000,netWorth:1338000,
+            cards:{'HDFC Swiggy':92600,'HSBC Live+':19400,'IDFC First':9600},
+            spend:[['Rent',86000],['Food',63800],['Travel',52100],['Health',18300],['Other',81500]]},
+    'Aug': {income:468000,expense:214900,invested:128000,netWorth:1471000,
+            cards:{'HDFC Swiggy':28400,'HSBC Live+':4100,'IDFC First':800},
+            spend:[['Rent',86000],['Food',34700],['Travel',16900],['Health',24800],['Other',52500]]}
+  };
+  var order=['Jun','Jul','Aug'], cur='Aug';
+
+  document.getElementById('gMonths').innerHTML=order.map(function(m){
+    return '<button data-m="'+m+'"'+(m===cur?' class="on"':'')+'>'+m+'</button>';
+  }).join('');
+
+  function kpi(l,v,cls,mode){
+    return '<div class="g-kpi '+cls+'"><div class="l">'+l+'</div><div class="v" data-to="'+v+'" data-mode="'+mode+'">'+(mode===2?pct(0):money(0))+'</div></div>';
+  }
+  // same easing as the real app: 600ms, cosine
+  function animate(){
+    host.querySelectorAll('.g-kpi .v[data-to]').forEach(function(e){
+      var to=+e.getAttribute('data-to'), mode=+e.getAttribute('data-mode'), t0=null;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/600), val=to*(0.5-Math.cos(p*Math.PI)/2);
+        e.textContent=mode===2?pct(val):money(val); if(p<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function render(){
+    var d=M[cur], net=d.income-d.expense;
+    document.getElementById('gKpis').innerHTML=
+      kpi('Total Income',d.income,'em',1)+kpi('Total Expense',d.expense,'burg',1)+
+      kpi('Net Savings',net,'gold',1)+kpi('Net Worth',d.netWorth,'pur',1);
+
+    document.getElementById('gCards').innerHTML=Object.keys(d.cards).map(function(n){
+      var out=d.cards[n], lim=LIMIT[n], u=out/lim;
+      var cls=u>0.7?'g-bad':u>0.3?'g-warn':'g-ok';
+      return '<tr><td><div class="g-acct"><span class="g-ico" style="background:'+BANK[n]+'">'+ABBR[n]+'</span>'+n+'</div></td>'+
+             '<td class="r">'+money(out)+'</td><td class="r">'+money(lim)+'</td><td class="r '+cls+'">'+pct(u)+'</td></tr>';
+    }).join('');
+
+    var mx=Math.max.apply(null,d.spend.map(function(x){return x[1];}));
+    document.getElementById('gSpend').innerHTML=d.spend.map(function(x){
+      return '<div class="g-bar"><span>'+x[0]+'</span><i style="width:'+(x[1]/mx*100).toFixed(1)+'%"></i><b>'+money(x[1])+'</b></div>';
+    }).join('');
+    animate();
+  }
+
+  document.getElementById('gMonths').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    cur=b.dataset.m;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    render();
+    var d=M[cur], worst=Object.keys(d.cards).map(function(n){return [n,d.cards[n]/LIMIT[n]];}).sort(function(a,b2){return b2[1]-a[1];})[0];
+    document.getElementById('gCapTxt').textContent = worst[1]>0.3
+      ? worst[0]+' is at '+pct(worst[1])+' utilisation. Anything past 30% is worth a glance before the statement lands.'
+      : 'All three cards under 30% this month. Savings rate '+pct((d.income-d.expense)/d.income)+'.';
+  });
+
+  var tips=['Log transactions the moment they happen. Future-you keeps a cleaner dashboard.',
+            'Cards turn amber past 30% utilisation. Worth a glance.',
+            'Statements, then Export PDF gives you a branded ledger in seconds.',
+            'Set opening balances in Profile so the dashboard starts from truth.'];
+  var ti=0;
+  document.getElementById('gFig').addEventListener('click',function(){
+    document.getElementById('gCapTxt').textContent=tips[ti++%tips.length];
+  });
+
+  render();
+})();
+
 /* ---------- outbound tracking: pageviews alone don't tell you much ---------- */
 (function(){
   if(typeof gtag!=='function') return;
   var track=[
     ['a[href*="cal.com"]',        'book_call'],
-    ['a[href$="resume.pdf"]',     'resume_download'],
+    ['a[href*="ResumeG"]',         'resume_download'],
     ['a[href*="linkedin.com"]',   'linkedin_click'],
     ['a[href^="mailto:"]',        'email_click'],
     ['.rm-site',                  'company_site_click']
