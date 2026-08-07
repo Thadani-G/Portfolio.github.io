@@ -818,6 +818,29 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--grad);box-shadow:0 0 12px rgba(124,108,255,.6);pointer-events:none}
 .path-liquid{opacity:.2}
 @media print{.nav,.final-sec,.lab,.liquid,.grain,.particles{display:none}.dcard{position:static!important;transform:none!important;opacity:1!important;width:100%!important;margin-bottom:18px}.deck-stage{height:auto!important}.deck-nav{display:none}}
+
+/* ---- layout hardening: nothing may push the page sideways ---- */
+html,body{overflow-x:hidden;max-width:100%}
+.liquid,.liquid *{pointer-events:none}
+.liquid{overflow:hidden}
+img,svg,video{max-width:100%;height:auto}
+.deck,.deck-wrap,.hero{overflow:hidden}
+/* proof bar sits inside the page, not edge to edge */
+.proof{max-width:1240px;margin-left:auto;margin-right:auto;
+  border-left:1px solid var(--line);border-right:1px solid var(--line)}
+/* very large screens: stop the hero art running away */
+@media(min-width:1700px){
+  .hero-photo{max-width:640px}
+  .proof{max-width:1400px}
+}
+/* short viewports: keep a deck card inside one screen */
+@media(max-height:760px){
+  .dcard{font-size:14px}
+  .dcard .dc-top{padding-top:14px}
+}
+.h-ctr{text-align:center}
+.h-ctr + *{text-align:center}
+
 </style>
 </head>
 <body>
@@ -839,7 +862,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
     <div class="nav-links" id="navlinks">
       <a href="#work">Work</a>
       <a href="#lab">Lab</a>
-      <a href="#path">Path</a>
+      <a href="#path">Journey</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
@@ -893,7 +916,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">How I operate</div>
-      <h2><span class="liq">4</span> things I get hired to do</h2>
+      <h2 class="h-ctr"><span class="liq">Things</span> I get hired to do</h2>
       <p class="lead">Someone hands me a problem nobody owns. I hand back a system that runs without me.</p>
     </div>
     <div class="pillars">
@@ -930,7 +953,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">Selected work</div>
-      <h2><span class="liq">5</span> builds, in detail</h2>
+      <h2><span class="liq">Five</span> builds, and why they worked</h2>
       <p class="lead">Most of these started as a line in someone's message. One of them I argued my way into.</p>
     </div>
   </div>
@@ -989,8 +1012,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
           <h3>Offline growth: four pilots, and the cheapest one won</h3>
           <div class="dc-org">Praan Health · Growth experiments</div>
           <p>Find demand that does not come from paid acquisition. I ran four pilots at once, each small enough to kill and measured the same way so they could be compared.</p>
-          <ul><li><b>Warm leads: ₹1.1L, two conversions.</b> Best return per rupee by a distance, because these people already knew us.</li><li><b>Society activations and health camps: ₹40k+</b> from 12 leads. Low volume, much higher intent.</li><li>All four said the same thing. <b>Proximity beats reach.</b> An audience that already knows you converts at a multiple of one that does not, and that is a budgeting decision rather than a marketing opinion.</li></ul>
-          <div class="dc-out"><div class="dc-res"><span>Warm leads</span><span class="v up">₹1.1L</span></div><div class="dc-res"><span>Engagement calls</span><span class="v up">₹80k</span></div><div class="dc-res"><span>Activations</span><span class="v up">₹40k+</span></div><div class="dc-res"><span>Recommendation</span><span class="v">2 scale, 2 hold</span></div></div>
+          <ul><li><b>Warm leads: ₹1.1L, two conversions.</b> Best return per rupee by a distance, because these people already knew us.</li><li><b>Society activations and health camps: ₹40k+</b> from 12 leads. Low volume, much higher intent.</li><li>All of them said the same thing. <b>Proximity beats reach.</b> An audience that already knows you converts at a multiple of one that does not, and that is a budgeting decision rather than a marketing opinion.</li></ul>
+          <div class="dc-out"><div class="dc-res"><span>Warm leads</span><span class="v up">₹1.1L</span></div><div class="dc-res"><span>Activations</span><span class="v up">₹40k+</span></div><div class="dc-res"><span>Recommendation</span><span class="v">2 scale, 2 hold</span></div></div>
         </article>
     </div>
 
@@ -1012,7 +1035,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">Automation Lab</div>
-      <h2>Three things I built</h2>
+      <h2><span class="liq">Systems</span> I built</h2>
       <p class="lead">I can't publish my employer's sheets, so none of this is live data. One is rebuilt on made-up numbers, one is drawn from its own source code, and one is mine.</p>
     </div>
 
@@ -1224,8 +1247,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);paddin
   <div class="particles" aria-hidden="true"><span class="p" style="left:16.3%;top:29.1%;width:2.1px;height:2.1px;background:rgba(255,255,255,.72);animation-duration:27.5s;animation-delay:-0.2s;opacity:0.84;"></span><span class="p" style="left:11.0%;top:79.9%;width:1.5px;height:1.5px;background:rgba(252,250,255,.62);animation-duration:22.5s;animation-delay:-7.8s;opacity:0.49;"></span><span class="p" style="left:77.7%;top:39.6%;width:1.3px;height:1.3px;background:rgba(255,255,255,.72);animation-duration:16.6s;animation-delay:-5.1s;opacity:0.6;"></span><span class="p" style="left:68.2%;top:70.4%;width:2.4px;height:2.4px;background:rgba(252,250,255,.62);animation-duration:25.4s;animation-delay:-1.7s;opacity:0.86;"></span><span class="p" style="left:71.7%;top:59.0%;width:1.6px;height:1.6px;background:rgba(255,252,246,.68);animation-duration:27.4s;animation-delay:-14.1s;opacity:0.41;"></span><span class="p" style="left:17.1%;top:82.0%;width:1.6px;height:1.6px;background:rgba(252,250,255,.62);animation-duration:30.5s;animation-delay:-19.9s;opacity:0.77;"></span><span class="p" style="left:64.0%;top:59.9%;width:2.6px;height:2.6px;background:rgba(252,250,255,.62);animation-duration:26.9s;animation-delay:-2.5s;opacity:0.57;"></span><span class="p r" style="left:91.9%;top:76.6%;width:2.4px;height:2.4px;background:rgba(255,255,255,.72);animation-duration:13.1s;animation-delay:-7.7s;"></span><span class="p r" style="left:74.4%;top:62.8%;width:1.7px;height:1.7px;background:rgba(252,250,255,.62);animation-duration:15.1s;animation-delay:-20.5s;"></span><span class="p r" style="left:97.8%;top:54.2%;width:2.5px;height:2.5px;background:rgba(252,250,255,.62);animation-duration:23.1s;animation-delay:-16.3s;"></span><span class="p r" style="left:24.6%;top:58.3%;width:2.0px;height:2.0px;background:rgba(255,249,240,.58);animation-duration:17.6s;animation-delay:-14.8s;"></span><span class="p r" style="left:97.4%;top:87.7%;width:2.2px;height:2.2px;background:rgba(255,249,240,.58);animation-duration:25.4s;animation-delay:-16.6s;"></span></div>
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="eyebrow">The path</div>
-      <h2><span class="grad">Five</span> years, <span class="grad">three</span> companies, <span class="grad">one</span> job description</h2>
+      <div class="eyebrow">The journey</div>
+      <h2><span class="grad">Five</span> years, <span class="grad">Three</span> challenges, <span class="grad">One</span> job description</h2>
       <p class="lead">The titles changed. The job didn't.</p>
     </div>
 
