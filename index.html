@@ -1133,25 +1133,26 @@ img,svg,video{max-width:100%;height:auto}
 
       <div class="demo" style="margin-top:22px">
         <div class="demo-bar">
-          <div class="t">R3 growth model · <b>what a referral engine returns from its first cycle</b></div>
+          <div class="t">R3 growth model · <b>what an engagement schedule is designed to return</b></div>
           <div class="live"><i></i> Interactive</div>
         </div>
         <div class="demo-body">
           <div class="demo-split">
             <div>
-              <div class="eyebrow nr" style="margin-bottom:14px">Seed basis</div>
+              <div class="eyebrow nr" style="margin-bottom:14px">Protocol length</div>
               <div class="seg" id="r3Basis">
-                <button class="on" data-b="week">First week</button>
-                <button data-b="month">First month</button>
+                <button class="on" data-tp="6">12 weeks · 6 TPs</button>
+                <button data-tp="8">24 weeks · 8 TPs</button>
+                <button data-tp="10">48 weeks · 10 TPs</button>
               </div>
               <div id="r3Ctrls" style="margin-top:22px"></div>
             </div>
             <div>
-              <div class="eyebrow nr" style="margin-bottom:14px">Projected revenue per cycle</div>
+              <div class="eyebrow nr" style="margin-bottom:14px">Revenue accumulating across touchpoints</div>
               <svg id="r3Chart" viewBox="0 0 600 150" preserveAspectRatio="none" style="width:100%;height:150px;display:block"></svg>
               <div class="total">
-                <div><div class="tl">Cumulative over 12 cycles</div><div class="tv" id="r3Total">₹0</div></div>
-                <div class="delta" id="r3Coef">coefficient</div>
+                <div><div class="tl">Target, one monthly cohort, whole journey</div><div class="tv" id="r3Total">₹0</div></div>
+                <div class="delta" id="r3Coef">split</div>
               </div>
               <div class="note" id="r3Note"></div>
             </div>
@@ -1577,13 +1578,17 @@ function inr(v){
 (function(){
   var ctrls=document.getElementById('r3Ctrls');
   if(!ctrls) return;
-  var SEED={week:{n:25,label:'Leads in week 1',max:120},month:{n:100,label:'Leads in month 1',max:400}};
-  var basis='week';
+
+  /* Every protocol has two people: the sponsor who pays and the member who
+     receives care. Engagement calls target both, at fixed touchpoints set by
+     protocol length. Referrals are asked for across those touchpoints. */
+  var TPS=6;
   var P=[
-    {k:'seed', name:'Leads in week 1',        v:25,   min:5,  max:120, step:1,  fmt:function(v){return v;}},
-    {k:'conv', name:'Conversion rate',        v:22,   min:2,  max:60,  step:1,  fmt:function(v){return v+'%';}},
-    {k:'ref',  name:'Referrals per member',   v:3.2,  min:0,  max:8,   step:.1, fmt:function(v){return (+v).toFixed(1);}},
-    {k:'tkt',  name:'Average ticket',         v:18000,min:4000,max:40000,step:500,fmt:function(v){return inr(+v);}}
+    {k:'enr',  name:'New enrolments / month', v:140,  min:20,  max:400,   step:5,   fmt:function(v){return v;}},
+    {k:'ref',  name:'Referrals per person',   v:2,    min:0,   max:5,     step:.1,  fmt:function(v){return (+v).toFixed(1);}},
+    {k:'conv', name:'Referral conversion',    v:80,   min:20,  max:100,   step:1,   fmt:function(v){return v+'%';}},
+    {k:'ret',  name:'Retention rate',         v:30,   min:0,   max:80,    step:1,   fmt:function(v){return v+'%';}},
+    {k:'tkt',  name:'Average ticket',         v:40000,min:10000,max:100000,step:2500,fmt:function(v){return inr(+v);}}
   ];
 
   ctrls.innerHTML=P.map(function(p){
@@ -1595,41 +1600,51 @@ function inr(v){
   function val(k){ return +document.getElementById('s_'+k).value; }
 
   function calc(){
-    var seed=val('seed'), conv=val('conv')/100, ref=val('ref'), tkt=val('tkt');
-    var coef=conv*ref;                          // referral coefficient
-    var leads=seed, rows=[], total=0;
-    for(var i=0;i<12;i++){
-      var converts=leads*conv, rev=converts*tkt;
-      rows.push(rev); total+=rev;
-      leads=converts*ref;                       // this cycle's members seed the next
-    }
+    var enr=val('enr'), ref=val('ref'), conv=val('conv')/100, ret=val('ret')/100, tkt=val('tkt');
     P.forEach(function(p){ document.getElementById('v_'+p.k).textContent=p.fmt(val(p.k)); });
 
-    // chart
-    var W=600,H=150,pad=10,n=rows.length,gap=6;
-    var bw=(W-pad*2-gap*(n-1))/n, mx=Math.max.apply(null,rows)||1;
+    var people   = enr*2;                    // sponsor + member on every protocol
+    var refs     = people*ref;               // asked across the whole journey
+    var wins     = refs*conv;
+    var refRev   = wins*tkt;
+    var retained = enr*ret;
+    var retRev   = retained*tkt;
+    var total    = refRev+retRev;
+    var calls    = people*TPS;
+
+    // referrals arrive evenly across touchpoints; retention lands at the end
+    var perTP=refRev/TPS, rows=[], run=0;
+    for(var i=0;i<TPS;i++){ run+=perTP; if(i===TPS-1) run+=retRev; rows.push(run); }
+
+    var W=600,H=150,pad=8,mx=rows[rows.length-1]||1;
+    var bw=(W-pad*2)/rows.length-6;
     var bars=rows.map(function(r,i){
-      var h=Math.max(2,(r/mx)*(H-pad*2)), x=pad+i*(bw+gap), y=H-pad-h;
-      return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="url(#r3g)" opacity="'+(0.35+0.65*(r/mx)).toFixed(2)+'"/>';
+      var h=Math.max(2,(r/mx)*(H-pad*2)), x=pad+i*((W-pad*2)/rows.length), y=H-pad-h;
+      return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+
+             '" height="'+h.toFixed(1)+'" rx="3" fill="url(#r3g)" opacity="'+
+             (0.35+0.65*(r/mx)).toFixed(2)+'"/>';
     }).join('');
     document.getElementById('r3Chart').innerHTML=
       '<defs><linearGradient id="r3g" x1="0" y1="1" x2="0" y2="0">'+
-      '<stop offset="0%" stop-color="#8B5CFF" stop-opacity=".35"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient></defs>'+bars;
+      '<stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>'+bars;
 
     document.getElementById('r3Total').textContent=inr(total);
     var c=document.getElementById('r3Coef');
-    c.className='delta'+(coef>=1?' up':coef>=.6?'':' dn');
-    c.textContent='coefficient '+coef.toFixed(2);
+    var share=total?Math.round(refRev/total*100):0;
+    c.textContent=share+'% referral / '+(100-share)+'% retention';
+    c.className='delta up';
 
-    var unit=basis==='week'?'week':'month';
-    var msg;
-    if(coef>=1){
-      msg='<b>Above 1.0 the engine is self-sustaining.</b> Every '+unit+' produces more referrals than it consumes, so it runs without re-seeding. This is the rare case, and worth protecting when you find it.';
-    } else {
-      var half=Math.ceil(Math.log(0.1)/Math.log(coef));
-      msg='<b>Below 1.0 the engine decays.</b> Each cycle returns '+Math.round(coef*100)+'% of the last, so it is spent within about '+half+' '+unit+'s and needs re-seeding. That is not a failure, it is a budgeting fact: the question becomes what a '+unit+' of seeding costs against '+inr(total)+' returned.';
-    }
-    document.getElementById('r3Note').innerHTML=msg;
+    document.getElementById('r3Note').innerHTML=
+      '<b>'+enr+'</b> enrolments means <b>'+people.toLocaleString('en-IN')+'</b> people in the schedule, '+
+      'sponsor and member on every protocol. At '+ref.toFixed(1)+' referrals each that is <b>'+
+      Math.round(refs).toLocaleString('en-IN')+'</b> asks, converting to <b>'+
+      Math.round(wins).toLocaleString('en-IN')+'</b> new protocols worth <b>'+inr(refRev)+'</b>. '+
+      'Retention at '+Math.round(ret*100)+'% returns <b>'+inr(retRev)+'</b> from '+
+      Math.round(retained)+' renewals. Delivery cost is <b>'+
+      Math.round(calls).toLocaleString('en-IN')+' engagement calls</b> across the journey, '+
+      TPS+' touchpoints per person, carried by the care coordinators. '+
+      'Reviews sit outside this: they feed organic leads that are not modelled here. '+
+      'This is the target the schedule is built to hit, not revenue already booked.';
   }
 
   P.forEach(function(p){ document.getElementById('s_'+p.k).addEventListener('input',calc); });
@@ -1637,12 +1652,9 @@ function inr(v){
   var seg=document.getElementById('r3Basis');
   seg.querySelectorAll('button').forEach(function(b){
     b.addEventListener('click',function(){
-      basis=b.dataset.b;
+      TPS=+b.dataset.tp;
       seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
       b.classList.add('on');
-      var cfg=SEED[basis], sl=document.getElementById('s_seed');
-      sl.max=cfg.max; sl.value=cfg.n;
-      document.getElementById('n_seed').textContent=cfg.label;
       calc();
     });
   });
