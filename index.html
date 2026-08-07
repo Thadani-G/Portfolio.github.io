@@ -468,7 +468,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 
 .diagram-wrap{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(18px,2.6vw,28px);overflow-x:auto}
 .diagram-wrap svg{min-width:640px;width:100%;height:auto;display:block}
-.dg-cap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);line-height:1.65;max-width:74ch}
+.dg-cap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);line-height:1.65}
 .dg-cap b{color:var(--tx);font-weight:500}
 
 
@@ -841,6 +841,18 @@ img,svg,video{max-width:100%;height:auto}
 .h-ctr{text-align:center}
 .h-ctr + *{text-align:center}
 
+
+/* long prose blocks were capped at ~74ch, leaving half the panel empty and
+   making the page taller than it needed to be. Two columns fill the width
+   and keep the measure readable. */
+@media(min-width:1000px){
+  .dg-cap{column-count:2;column-gap:46px;column-rule:1px solid var(--line)}
+  .dg-cap p{break-inside:avoid}
+  .demo .note{column-count:2;column-gap:38px}
+}
+@media(min-width:1500px){
+  .dg-cap{column-gap:60px}
+}
 </style>
 </head>
 <body>
