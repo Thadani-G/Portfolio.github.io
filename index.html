@@ -98,7 +98,9 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 @keyframes sweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
 .lead{font-size:clamp(16px,1.9vw,19px);line-height:1.55;color:var(--mut)}
-.sec{padding:clamp(68px,9vw,120px) 0;position:relative}
+/* 120+120 between sections left a gap big enough to feel like a missing
+   block. 92 keeps each section clearly its own screenful without the void. */
+.sec{padding:clamp(58px,7vw,92px) 0;position:relative}
 .sec-head{max-width:700px;margin:0 auto clamp(34px,4.5vw,56px);text-align:center}
 .sec-head .eyebrow{justify-content:center}
 .sec-head .lead{margin-left:auto;margin-right:auto}
@@ -250,7 +252,7 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
    PROOF
    ============================================================ */
 .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.012);position:relative;z-index:2}
-.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--maxw);margin:0 auto}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:none;margin:0}
 .proof-item{padding:34px clamp(16px,2.4vw,30px);border-right:1px solid var(--line);position:relative;text-align:center;
   backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
   background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
@@ -267,7 +269,7 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
   52%  {background-position:-65% 0, 0 0}
   100% {background-position:-65% 0, 0 0}   /* rests off-glyph, so the reset is invisible */
 }
-.liq,.proof-item .n,.dc-kpi b,.total .tv{
+.liq,.dcard h3,.proof-item .n,.dc-kpi b,.total .tv{
   background-image:
     linear-gradient(104deg,transparent 38%,rgba(255,255,255,.92) 47%,rgba(255,255,255,.98) 50%,rgba(255,255,255,.92) 53%,transparent 62%),
     linear-gradient(168deg,#FFFFFF 0%,#F2F7FF 22%,#D8E6FF 44%,#BACFF5 60%,#D5E9FF 78%,#EFF6FF 100%);
@@ -279,7 +281,12 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
   animation:sheen 7.5s ease-in-out infinite;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.20)) drop-shadow(0 6px 24px rgba(130,165,255,.30));
 }
-.liq{display:inline-block;font-variant-numeric:tabular-nums}
+/* background-clip:text plus a drop-shadow filter makes the glyph box its own
+   paint layer, and a descender (the g in "Things") gets sheared at the box
+   edge. Padding the box down and pulling the margin back up gives the tail
+   room without moving the baseline. */
+.liq{display:inline-block;font-variant-numeric:tabular-nums;
+  padding-bottom:.16em;margin-bottom:-.16em;padding-right:.04em}
 .proof-item .n{
   font-size:clamp(28px,3.8vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:11px;font-variant-numeric:tabular-nums;
   filter:drop-shadow(0 2px 18px rgba(124,108,255,.38));
@@ -310,11 +317,21 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 }
 .pillar:hover{transform:translateY(-4px)}
 .pillar:hover::before{opacity:1}
-.pillar .ix{font-family:var(--mono);font-size:10.5px;color:var(--mut-2);letter-spacing:.12em;margin-bottom:18px}
-.pillar h3{font-size:clamp(18px,1.9vw,21px);margin-bottom:11px}
-.pillar p{font-size:14.5px;color:var(--mut);line-height:1.6;margin-bottom:18px}
-.pillar ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.pillar li{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx-2)}
+.pillar{display:flex;flex-direction:column}
+.pillar h3{font-size:clamp(18px,1.9vw,21px);margin:0 0 13px;text-align:center;letter-spacing:-.02em}
+.pillar h3::after{content:'';display:block;width:34px;height:2px;border-radius:2px;margin:11px auto 0;
+  background:linear-gradient(90deg,var(--violet),var(--blue));opacity:.75}
+.pillar p{font-size:14.5px;color:var(--mut);line-height:1.62;margin-bottom:20px}
+.pillar ul{margin:auto 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pillar li{
+  font-family:var(--mono);font-size:10px;letter-spacing:.02em;padding:5px 10px;border-radius:999px;white-space:nowrap;
+  color:var(--tx);background:linear-gradient(180deg,rgba(124,108,255,.16),rgba(124,108,255,.06));
+  border:1px solid rgba(124,108,255,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 6px 16px -12px rgba(124,108,255,.9);
+  transition:border-color .3s,background .3s,transform .3s var(--ez);
+}
+.pillar:hover li{border-color:rgba(124,108,255,.5)}
+.pillar li:hover{transform:translateY(-2px)}
 @media(max-width:760px){.pillars{grid-template-columns:1fr}}
 
 /* ============================================================
@@ -327,7 +344,7 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
   transition:height .55s var(--ez);
 }
 .dcard{
-  position:absolute;top:0;left:50%;width:min(430px,84vw);
+  position:absolute;top:0;left:50%;width:min(660px,90vw);
   padding:clamp(24px,3vw,32px);border-radius:22px;text-align:left;
   border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.014));
@@ -340,24 +357,29 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 .dcard.is-active{cursor:default;border-color:rgba(124,108,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 40px 90px -44px rgba(124,108,255,.55),0 20px 60px -40px rgba(0,0,0,.9)}
 .dcard.is-far{pointer-events:none}
 
-.dc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
-.dc-ix{font-family:var(--mono);font-size:11px;color:var(--mut-2);letter-spacing:.12em;padding-top:6px}
-.dc-kpi{text-align:right;display:block}
+/* the 01..05 counter and the top-right KPI cost a whole header row. The
+   counter is gone (the dots under the deck already say where you are) and
+   the headline number moved down into the left column, where it fills the
+   space a short paragraph leaves behind. */
+.dc-kpi{text-align:center;display:block;margin-top:20px}
 .dc-kpi b{
-  display:block;font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.04em;line-height:1;
+  display:block;font-size:clamp(34px,4.6vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1;
   background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:sweep 9s ease-in-out infinite;
 }
-.dc-kpi i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut-2);margin-top:7px}
-.dcard h3{font-size:clamp(19px,2.2vw,23px);line-height:1.22;letter-spacing:-.025em;margin-bottom:8px}
-.dc-org{font-family:var(--mono);font-size:10px;color:var(--mut-2);letter-spacing:.09em;text-transform:uppercase;margin-bottom:16px}
+.dc-kpi i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut-2);margin-top:8px}
+/* same liquid-glass treatment as the section headings. The padding trick
+   keeps descenders off the clip edge. */
+.dcard h3{font-size:clamp(19px,2.1vw,22px);line-height:1.2;letter-spacing:-.025em;margin:0 0 7px;
+  padding-bottom:.1em;animation-duration:9s}
+.dc-org{font-family:var(--mono);font-size:10px;color:var(--mut-2);letter-spacing:.09em;text-transform:uppercase;margin-bottom:13px}
 .dcard p{font-size:13.5px;line-height:1.62;color:var(--mut);margin-bottom:16px}
 .dcard ul{margin:0 0 18px;padding:0;list-style:none}
 .dcard li{font-size:13px;line-height:1.58;color:var(--tx-2);padding-left:17px;position:relative;margin-bottom:11px}
 .dcard li:last-child{margin-bottom:0}
 .dcard li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue))}
 .dcard li b,.dcard p b{color:var(--tx);font-weight:600}
-.dc-out{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;display:grid;gap:9px}
+.dc-out{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;display:grid;gap:9px}
 .dc-res{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .dc-res span:first-child{font-size:12px;color:var(--mut)}
 .dc-res .v{font-family:var(--mono);font-size:12px;color:var(--tx);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -397,8 +419,8 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 
 .demo{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .demo-bar{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.demo-bar .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut-2)}
-.demo-bar .t b{color:var(--tx-2);font-weight:500}
+.demo-bar .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.demo-bar .t b{color:var(--tx);font-weight:500}
 .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--pos);text-transform:uppercase}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--pos);display:block;animation:blink 2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -435,13 +457,23 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}
 @media(max-width:840px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{border:1px solid var(--line);border-radius:12px;padding:15px;background:rgba(255,255,255,.022)}
-.tile .tk{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut-2);margin-bottom:11px;line-height:1.4}
-.tile .tv{font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
-.tile .td{font-family:var(--mono);font-size:10.5px;margin-top:9px}
-.tile .td.up{color:var(--pos)}.tile .td.dn{color:var(--neg)}.tile .td.fl{color:var(--mut-2)}
+.tile{border:1px solid var(--line);border-radius:12px;padding:15px 14px;background:rgba(255,255,255,.022);text-align:center}
+/* label was --mut-2 on a near-black card, which vanished. --tx-2 clears AA. */
+.tile .tk{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-2);margin-bottom:12px;line-height:1.4}
+/* value and delta sit on one baseline instead of stacking, so four tiles
+   read as one row of numbers rather than four little paragraphs */
+.tile .trow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.tile .tv{font-size:23px;font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .td{font-family:var(--mono);font-size:10.5px;white-space:nowrap;padding:3px 7px;border-radius:999px;border:1px solid transparent}
+.tile .td.up{color:var(--pos);background:rgba(62,207,142,.10);border-color:rgba(62,207,142,.28)}
+.tile .td.dn{color:var(--neg);background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.28)}
+.tile .td.fl{color:var(--mut);background:rgba(255,255,255,.04);border-color:var(--line)}
 
-.wk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.wk{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;align-items:flex-end}
+.wkg{display:flex;flex-direction:column;gap:7px;padding-left:14px;border-left:1px solid var(--line)}
+.wkg:first-child{padding-left:0;border-left:0}
+.wkm{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.wkb{display:flex;gap:6px;flex-wrap:wrap}
 .wk button{background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--mut);padding:7px 13px;border-radius:9px;font-family:var(--mono);font-size:10.5px;transition:.3s}
 .wk button:hover{color:var(--tx);border-color:var(--line-2)}
 .wk button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
@@ -467,7 +499,26 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .cursor{display:inline-block;width:7px;height:14px;background:var(--pos);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
 
 .diagram-wrap{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(18px,2.6vw,28px);overflow-x:auto}
-.diagram-wrap svg{min-width:640px;width:100%;height:auto;display:block}
+.diagram-wrap svg{min-width:760px;width:100%;height:auto;display:block}
+/* the diagrams used four different node colours, which read as decoration
+   rather than meaning. Two now: neutral for a step, violet for the path the
+   system actually runs on, green only where something comes out. */
+.dg-key{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut-2)}
+.dg-key span{display:inline-flex;align-items:center;gap:7px}
+.dg-key i{width:9px;height:9px;border-radius:3px;display:block;border:1px solid}
+.dg-key i.a{background:#17162E;border-color:#7C6CFF}
+.dg-key i.b{background:#141419;border-color:#2C2C36}
+.dg-key i.c{background:#0F1E17;border-color:#2A6B49}
+/* the touchpoint rule is the part of R3 worth reading twice */
+.dg-gold{margin-top:16px;display:flex;gap:14px;align-items:flex-start;padding:15px 17px;border-radius:13px;
+  background:linear-gradient(180deg,rgba(124,108,255,.11),rgba(124,108,255,.04));
+  border:1px solid rgba(124,108,255,.3)}
+.dg-gold .tagn{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#B9A5FF;
+  border:1px solid rgba(124,108,255,.45);border-radius:999px;padding:5px 10px;flex:none;white-space:nowrap}
+.dg-gold p{margin:0;font-size:13.5px;line-height:1.62;color:var(--tx-2)}
+.dg-gold p b{color:var(--tx);font-weight:600}
+@media(max-width:620px){.dg-gold{flex-direction:column;gap:11px}}
 .dg-cap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);line-height:1.65}
 .dg-cap b{color:var(--tx);font-weight:500}
 
@@ -499,7 +550,40 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .g-months{margin-left:auto;display:flex;gap:5px}
 .g-months button{border:1px solid var(--g-line2);background:#fff;color:var(--g-mut);font-size:11px;font-weight:600;padding:6px 11px;border-radius:8px;transition:.2s}
 .g-months button.on{background:var(--g-ink);color:#fff;border-color:var(--g-ink)}
-.g-body{padding:16px;display:grid;gap:14px}
+.g-nav{display:flex;gap:4px;padding:3px;border-radius:11px;background:#F1F1EE;border:1px solid var(--g-line2)}
+.g-nav button{border:0;background:transparent;color:var(--g-mut);font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:8px;transition:.2s}
+.g-nav button:hover{color:var(--g-ink)}
+.g-nav button.on{background:#fff;color:var(--g-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.g-view{display:none}.g-view.on{display:grid;gap:14px}
+/* GARV floats bottom-right over the body. Reserve the strip so he never
+   sits on top of a number the reader is trying to read. */
+.g-body{padding:16px 16px 92px;display:grid;gap:14px}
+@media(max-width:820px){.g-body{padding-bottom:16px}}
+.g-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.g-chip{border:1px solid var(--g-line2);background:#fff;color:var(--g-mut);font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;transition:.2s}
+.g-chip:hover{border-color:var(--g-faint);color:var(--g-ink)}
+.g-chip.on{background:var(--g-ink);color:#fff;border-color:var(--g-ink)}
+.g-exp{margin-left:auto;display:flex;gap:7px}
+.g-exp button{border:1px solid var(--g-ink);background:var(--g-ink);color:#fff;font-size:11px;font-weight:700;padding:6px 13px;border-radius:8px;transition:.2s}
+.g-exp button.alt{background:#fff;color:var(--g-ink)}
+.g-exp button:hover{opacity:.85}
+.g-cat{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:#F1F1EE;color:var(--g-mut)}
+.g-amt.pos{color:#0F7A46;font-weight:700}
+.g-amt.neg{color:var(--g-ink);font-weight:600}
+.g-foot{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--g-mut);padding-top:11px;margin-top:3px;border-top:1px solid var(--g-line);font-weight:600}
+.g-empty{padding:26px 4px;text-align:center;font-size:12px;color:var(--g-faint)}
+.g-trend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g-tcol{text-align:center}
+.g-tbars{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:126px;padding-bottom:9px;border-bottom:1px solid var(--g-line)}
+.g-tbars i{width:20px;border-radius:5px 5px 0 0;display:block;transition:height .6s cubic-bezier(.22,1,.36,1)}
+.g-tbars i.b-inc{background:var(--g-ink)}
+.g-tbars i.b-exp{background:var(--g-orange)}
+.g-tbars i.b-sav{background:var(--g-yellow)}
+.g-tm{font-size:11.5px;font-weight:800;margin-top:9px}
+.g-tv{font-size:10.5px;color:var(--g-mut);margin-top:3px;font-variant-numeric:tabular-nums}
+.g-lg{display:flex;gap:14px;justify-content:center;font-size:10.5px;color:var(--g-mut);font-weight:600}
+.g-lg span{display:inline-flex;align-items:center;gap:6px}
+.g-lg i{width:9px;height:9px;border-radius:3px;display:block}
 .g-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .g-kpi{background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:14px;border-top:3px solid var(--g-line2)}
 .g-kpi.em{border-top-color:var(--g-ink)}
@@ -535,6 +619,9 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   .g-kpis{grid-template-columns:repeat(2,1fr)}
   .g-cols{grid-template-columns:1fr}
   .g-garv{position:static;margin-top:4px;justify-content:flex-start}
+  .g-trend{grid-template-columns:1fr;gap:18px}
+  .g-months{margin-left:0}
+  .g-top{flex-wrap:wrap;row-gap:10px}
 }
 @media (prefers-reduced-motion:reduce){.g-fig{animation:none}}
 
@@ -825,34 +912,54 @@ html,body{overflow-x:hidden;max-width:100%}
 .liquid{overflow:hidden}
 img,svg,video{max-width:100%;height:auto}
 .deck,.deck-wrap,.hero{overflow:hidden}
-/* proof bar sits inside the page, not edge to edge */
-.proof{max-width:1240px;margin-left:auto;margin-right:auto;
-  border-left:1px solid var(--line);border-right:1px solid var(--line)}
+/* The proof bar used to sit in a 1240px box with all four borders drawn,
+   which read as a floating panel. Now it is a true band: the grid itself
+   spans the full page, so the only edges are the two hairlines. */
+.proof{max-width:none;border-left:0;border-right:0}
+.proof-item{border-right-color:rgba(255,255,255,.06)}
+@media(min-width:1500px){.proof-item{padding-top:40px;padding-bottom:40px}}
 /* very large screens: stop the hero art running away */
 @media(min-width:1700px){
   .hero-photo{max-width:640px}
-  .proof{max-width:1400px}
 }
-/* short viewports: keep a deck card inside one screen */
-@media(max-height:760px){
-  .dcard{font-size:14px}
-  .dcard .dc-top{padding-top:14px}
+/* A portrait card 430px wide ran past the bottom of a laptop screen at 100%
+   zoom. Widening it to 620px pulls the same copy into fewer lines, and the
+   two-column body below splits the bullets so nothing scrolls off. */
+/* CSS columns flowed paragraph and bullets into one stream, which left the
+   left column half empty on most cards. An explicit two-track grid, with the
+   outcome table tucked under the paragraph, fills both sides and drops the
+   card height by roughly a third. */
+@media(min-width:900px){
+  .dcard{padding:24px 30px}
+  .dcard .dc-body{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:0 28px;align-items:stretch}
+  .dcard .dc-body>ul{margin:0}
+  .dcard .dc-l{display:flex;flex-direction:column;min-width:0}
+  .dcard .dc-l p{margin-bottom:0}
+  /* auto on both sides centres it in whatever space the paragraph leaves */
+  .dcard .dc-l .dc-kpi{margin:auto 0;padding:16px 0}
+  .dcard p{margin-bottom:12px;font-size:13px;line-height:1.6}
+  .dcard li{margin-bottom:9px;font-size:12.8px;line-height:1.56}
+}
+/* the outcomes used to be four stacked label/value rows, four lines of card
+   height for four numbers. Now one full-width strip: label over value. */
+.dc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px 18px}
+.dc-res{display:block;min-width:0;text-align:center}
+.dc-res span:first-child{display:block;font-size:11px;line-height:1.35;color:var(--mut);margin-bottom:4px}
+.dc-res .v{display:block;font-size:13px}
+@media(max-height:820px){
+  .dcard{font-size:13.5px}
+  .dcard p{font-size:13px;line-height:1.55;margin-bottom:13px}
+  .dcard li{font-size:12.5px;line-height:1.5;margin-bottom:9px}
+  .dcard h3{font-size:clamp(18px,2vw,21px)}
 }
 .h-ctr{text-align:center}
 .h-ctr + *{text-align:center}
 
 
-/* long prose blocks were capped at ~74ch, leaving half the panel empty and
-   making the page taller than it needed to be. Two columns fill the width
-   and keep the measure readable. */
-@media(min-width:1000px){
-  .dg-cap{column-count:2;column-gap:46px;column-rule:1px solid var(--line)}
-  .dg-cap p{break-inside:avoid}
-  .demo .note{column-count:2;column-gap:38px}
-}
-@media(min-width:1500px){
-  .dg-cap{column-gap:60px}
-}
+/* Captions run as one full-width paragraph. An earlier two-column treatment
+   filled the space but made the reader jump columns mid-thought; single
+   end-to-end lines read straight through. */
+.dg-cap,.demo .note{column-count:initial}
 </style>
 </head>
 <body>
@@ -893,7 +1000,7 @@ img,svg,video{max-width:100%;height:auto}
       <h1 class="rv">I take on the problems founders <span class="grad">don't have time to own</span>.</h1>
       <p class="hero-sub rv">
         Five years of it. Most recently in the <b>Founder's Office at Praan Health</b>, where most of
-        what I shipped didn't exist before I got there. Before that, four years at Ditto running ops at 7,000 leads a week.
+        what I shipped didn't exist before I got there. Before that, four years at Ditto running operations at 7,000 leads a week.
       </p>
       <div class="hero-meta rv" aria-hidden="true">
         <span class="fm">Bangalore, IN</span>
@@ -916,7 +1023,7 @@ img,svg,video{max-width:100%;height:auto}
 <!-- ============================ PROOF ============================ -->
 <section class="proof">
   <div class="proof-grid">
-    <div class="proof-item rv"><div class="n">₹30<sup>L+</sup></div><div class="l">From one renewal drive I designed and ran</div></div>
+    <div class="proof-item rv"><div class="n">25<sup>%</sup></div><div class="l">Of that month's revenue, from one renewal drive I designed and ran</div></div>
     <div class="proof-item rv"><div class="n">14,000<sup>+</sup></div><div class="l">Review base at 4.9★, 5% of company revenue</div></div>
     <div class="proof-item rv"><div class="n">5,000<sup>+</sup></div><div class="l">Dormant leads revived, 2% of revenue in 6 months</div></div>
     <div class="proof-item rv"><div class="n">5<sup>×</sup></div><div class="l">Community growth, built from zero</div></div>
@@ -933,28 +1040,24 @@ img,svg,video{max-width:100%;height:auto}
     </div>
     <div class="pillars">
       <article class="pillar rv">
-        <div class="ix">01</div>
         <h3>0-to-1 systems architecture</h3>
         <p>Taxonomies, SOPs, governance, data definitions. Dull to write. Also the reason the next twenty hires either land or flounder.</p>
         <ul><li>SOP design</li><li>Governance</li><li>Metric stacks</li><li>Vendor ops</li></ul>
       </article>
       <article class="pillar rv">
-        <div class="ix">02</div>
         <h3>Revenue &amp; funnel operations</h3>
         <p>Most companies are sitting on revenue they already paid for. Dormant leads, referrals nobody asked for, churn with a fixable reason behind it. I go find it, then build something that keeps finding it.</p>
         <ul><li>R2 &amp; R3 engines</li><li>Renewal drives</li><li>Lead retapping</li><li>Attribution</li></ul>
       </article>
       <article class="pillar rv">
-        <div class="ix">03</div>
         <h3>Low-code &amp; AI engineering</h3>
         <p>I'm not an engineer. I got tired of waiting for one. Apps Script and a single HTML file cover more internal tooling than people expect, and two days beats sitting in a four-sprint queue.</p>
         <ul><li>Apps Script</li><li>Claude API</li><li>Webhooks</li><li>Auto-reporting</li></ul>
       </article>
       <article class="pillar rv">
-        <div class="ix">04</div>
-        <h3>Executive operating cadence</h3>
-        <p>Daily FTD snapshots, weekly business reviews, a name against every initiative. Eight workstreams that used to live in eight places, on one page.</p>
-        <ul><li>WBR design</li><li>FTD tracking</li><li>Founder advisory</li><li>Dashboards</li></ul>
+        <h3>Standing in for the founder</h3>
+        <p>A founder's week goes to chasing eight owners for a status nobody wrote down. I build the one page that answers it before they ask, then take the call myself when the answer is already in the data. Fewer decisions waiting on one person.</p>
+        <ul><li>Founder proxy</li><li>Decision support</li><li>WBR design</li><li>FTD tracking</li></ul>
       </article>
     </div>
   </div>
@@ -973,59 +1076,49 @@ img,svg,video{max-width:100%;height:auto}
   <div class="deck rv" id="deck">
     <div class="deck-stage" id="deckStage">
         <article class="dcard" data-i="0" aria-label="A referral engine with four channels and honest attribution">
-          <div class="dc-top">
-            <span class="dc-ix">01</span>
-            <span class="dc-kpi"><b>₹3L+</b><i>Peak week</i></span>
-          </div>
           <h3>A referral engine with four channels and honest attribution</h3>
           <div class="dc-org">Praan Health · Project R3VOLUTION</div>
-          <p>I was hired to work front-line retention. Three weeks in I could tell the brief was wrong. Nobody agreed on what counted as a referral, and there was no way to see which channel had produced what. So I went back and asked to change the job: stop working the front line, build the thing the front line runs on.</p>
-          <ul><li><b>Four channels, defined so they could not overlap.</b> Sounds trivial. It was not. Two people can both claim the same referral and both be right.</li><li><b>A referral link per member and per sponsor</b>, coordinator baked into the URL. Attribution happened when someone clicked, instead of being argued about at month end.</li><li><b>Pilot calls, about 15 a week</b>, kept small on purpose. I wanted to be wrong in front of 15 people, not 400.</li></ul>
-          <div class="dc-out"><div class="dc-res"><span>Renewal drive</span><span class="v up">₹30L+</span></div><div class="dc-res"><span>Peak referral week</span><span class="v up">₹3L+</span></div><div class="dc-res"><span>Pilot calls</span><span class="v">₹52k / wk</span></div><div class="dc-res"><span>Channels live</span><span class="v">4</span></div></div>
+          <div class="dc-body">
+          <div class="dc-l"><p>I was hired to work front-line retention. Three weeks in I could tell the brief was wrong. Nobody agreed on what counted as a referral, and there was no way to see which channel had produced what. So I went back and asked to change the job: stop working the front line, build the thing the front line runs on.</p>
+          <span class="dc-kpi"><b>15%</b><i>Of a week's revenue</i></span></div>
+          <ul><li><b>Four channels, defined so they could not overlap.</b> Sounds trivial. It was not. Two people can both claim the same referral and both be right.</li><li><b>A referral link per member and per sponsor</b>, coordinator baked into the URL. Attribution happened when someone clicked, instead of being argued about at month end.</li><li><b>Pilot calls, about 15 a week</b>, kept small on purpose. I wanted to be wrong in front of 15 people, not 400.</li></ul></div>
+          <div class="dc-out"><div class="dc-res"><span>Renewal drive</span><span class="v up">25% of a month</span></div><div class="dc-res"><span>Peak referral week</span><span class="v up">15% of a week</span></div><div class="dc-res"><span>Pilot calls</span><span class="v">15 / wk</span></div><div class="dc-res"><span>Channels live</span><span class="v">4</span></div></div>
         </article>
         <article class="dcard" data-i="1" aria-label="A WhatsApp community that became a revenue channel">
-          <div class="dc-top">
-            <span class="dc-ix">02</span>
-            <span class="dc-kpi"><b>5×</b><i>Growth</i></span>
-          </div>
           <h3>A WhatsApp community that became a revenue channel</h3>
           <div class="dc-org">Praan Health · 0-to-1 build</div>
-          <p>A few hundred people in one WhatsApp group nobody moderated. The question I got handed was whether community was a real channel or just something we said we had.</p>
-          <ul><li><b>Split it before growing it.</b> One group of 2,500 is a broadcast list. Five communities across 21 groups kept threads small enough that people actually replied.</li><li><b>Put it on the same referral tracking as everything else</b> from day one. Otherwise community numbers are just numbers.</li><li><b>Wrote it down and handed it over.</b> It did 25+ leads and ₹50k+ in its first week.</li></ul>
-          <div class="dc-out"><div class="dc-res"><span>Members</span><span class="v up">500 → 2,500+</span></div><div class="dc-res"><span>Communities / groups</span><span class="v">5 / 21</span></div><div class="dc-res"><span>Revenue, first week</span><span class="v up">₹50k+</span></div><div class="dc-res"><span>First referral</span><span class="v">₹35k</span></div></div>
+          <div class="dc-body">
+          <div class="dc-l"><p>A few hundred people in one WhatsApp group nobody moderated. The question I got handed was whether community was a real channel or just something we said we had.</p>
+          <span class="dc-kpi"><b>5×</b><i>Growth</i></span></div>
+          <ul><li><b>Split it before growing it.</b> One group of 2,500 is a broadcast list. Five communities across 21 groups kept threads small enough that people actually replied.</li><li><b>Put it on the same referral tracking as everything else</b> from day one. Otherwise community numbers are just numbers.</li><li><b>Wrote it down and handed it over.</b> It did 25+ leads and 2.5%+ of a week's revenue in its first week.</li></ul></div>
+          <div class="dc-out"><div class="dc-res"><span>Members</span><span class="v up">500 → 2,500+</span></div><div class="dc-res"><span>Communities / groups</span><span class="v">5 / 21</span></div><div class="dc-res"><span>Revenue, first week</span><span class="v up">2.5%+ of a week</span></div><div class="dc-res"><span>First referral</span><span class="v">₹35k</span></div></div>
         </article>
         <article class="dcard" data-i="2" aria-label="Member Experience from zero: seven workstreams, one data model">
-          <div class="dc-top">
-            <span class="dc-ix">03</span>
-            <span class="dc-kpi"><b>92%</b><i>SOP compliance</i></span>
-          </div>
           <h3>Member Experience from zero: seven workstreams, one data model</h3>
           <div class="dc-org">Praan Health · Governance &amp; logistics</div>
-          <p>Seven workstreams, seven different ways of writing down what happened. No way to answer whether we were delivering what we had sold.</p>
-          <ul><li><b>One data model across all seven.</b> Least visible thing I did there. Everything else sat on top of it.</li><li><b>SOPs with a check attached.</b> An SOP nobody audits is a suggestion. We sat at 92%, and the 8% that kept slipping told us which processes were badly designed rather than badly followed.</li><li><b>The welcome kit pipeline</b>, enrollment through to a Wednesday dispatch list. 500-box minimum order, about 100 kits out for the June cohort.</li></ul>
-          <div class="dc-out"><div class="dc-res"><span>Workstreams governed</span><span class="v">7</span></div><div class="dc-res"><span>SOP compliance</span><span class="v up">92%</span></div><div class="dc-res"><span>Welcome kit MOQ</span><span class="v">500 boxes</span></div><div class="dc-res"><span>WoW reporting</span><span class="v up">Automated</span></div></div>
+          <div class="dc-body">
+          <div class="dc-l"><p>Seven workstreams, seven different ways of writing down what happened. No way to answer whether we were delivering what we had sold.</p>
+          <span class="dc-kpi"><b>92%</b><i>SOP compliance</i></span></div>
+          <ul><li><b>One data model across all seven.</b> Least visible thing I did there. Everything else sat on top of it.</li><li><b>SOPs with a check attached.</b> An SOP nobody audits is a suggestion. We sat at 92%, and the 8% that kept slipping told us which processes were badly designed rather than badly followed.</li><li><b>The welcome kit pipeline</b>, enrollment through to a Wednesday dispatch list. 500-box minimum order, about 100 kits out for the June cohort.</li></ul></div>
+          <div class="dc-out"><div class="dc-res"><span>Workstreams governed</span><span class="v">7</span></div><div class="dc-res"><span>SOP compliance</span><span class="v up">92%</span></div><div class="dc-res"><span>WoW reporting</span><span class="v up">Automated</span></div></div>
         </article>
         <article class="dcard" data-i="3" aria-label="The R2 engine, and 5,000 dormant leads brought back">
-          <div class="dc-top">
-            <span class="dc-ix">04</span>
-            <span class="dc-kpi"><b>7%</b><i>Of company revenue</i></span>
-          </div>
           <h3>The R2 engine, and 5,000 dormant leads brought back</h3>
           <div class="dc-org">Ditto Insurance · Business Operations · 4 years</div>
-          <p>7,000+ leads a week going out to advisors. At that volume a small improvement compounds, and so does a small mistake.</p>
-          <ul><li><b>R2, reviews and referrals.</b> 14,000+ at 4.9★, around 5% of total business. They turned out to be the same ask at two different moments, so I ran one system for both.</li><li><b>Retapping.</b> Most dead leads are not dead, they are badly timed. I wanted that tested properly rather than assumed. 5,000+ came back, worth 2% of company revenue in six months.</li><li><b>+20% funnel hygiene</b>, which is what stopped the pool refilling as fast as we drained it.</li></ul>
+          <div class="dc-body">
+          <div class="dc-l"><p>7,000+ leads a week going out to advisors. At that volume a small improvement compounds, and so does a small mistake.</p>
+          <span class="dc-kpi"><b>7%</b><i>Of company revenue</i></span></div>
+          <ul><li><b>R2, reviews and referrals.</b> 14,000+ at 4.9★, around 5% of total business. They turned out to be the same ask at two different moments, so I ran one system for both.</li><li><b>Retapping.</b> Most dead leads are not dead, they are badly timed. I wanted that tested properly rather than assumed. 5,000+ came back, worth 2% of company revenue in six months.</li><li><b>+20% funnel hygiene</b>, which is what stopped the pool refilling as fast as we drained it.</li></ul></div>
           <div class="dc-out"><div class="dc-res"><span>Review base</span><span class="v up">14,000+ @ 4.9★</span></div><div class="dc-res"><span>Leads revived</span><span class="v up">5,000+</span></div><div class="dc-res"><span>Funnel hygiene</span><span class="v up">+20%</span></div><div class="dc-res"><span>Onboarding ramp</span><span class="v up">−25%</span></div></div>
         </article>
         <article class="dcard" data-i="4" aria-label="Offline growth: four pilots, and the cheapest one won">
-          <div class="dc-top">
-            <span class="dc-ix">05</span>
-            <span class="dc-kpi"><b>₹2.3L</b><i>Pilot revenue</i></span>
-          </div>
           <h3>Offline growth: four pilots, and the cheapest one won</h3>
           <div class="dc-org">Praan Health · Growth experiments</div>
-          <p>Find demand that does not come from paid acquisition. I ran four pilots at once, each small enough to kill and measured the same way so they could be compared.</p>
-          <ul><li><b>Warm leads: ₹1.1L, two conversions.</b> Best return per rupee by a distance, because these people already knew us.</li><li><b>Society activations and health camps: ₹40k+</b> from 12 leads. Low volume, much higher intent.</li><li>All of them said the same thing. <b>Proximity beats reach.</b> An audience that already knows you converts at a multiple of one that does not, and that is a budgeting decision rather than a marketing opinion.</li></ul>
-          <div class="dc-out"><div class="dc-res"><span>Warm leads</span><span class="v up">₹1.1L</span></div><div class="dc-res"><span>Activations</span><span class="v up">₹40k+</span></div><div class="dc-res"><span>Recommendation</span><span class="v">2 scale, 2 hold</span></div></div>
+          <div class="dc-body">
+          <div class="dc-l"><p>Find demand that does not come from paid acquisition. I ran four pilots at once, each small enough to kill and measured the same way so they could be compared.</p>
+          <span class="dc-kpi"><b>10%</b><i>Of a week's revenue</i></span></div>
+          <ul><li><b>Warm leads: 5% of a week's revenue, two conversions.</b> Best return per rupee by a distance, because these people already knew us.</li><li><b>Society activations and health camps: 2%+ of a week's revenue</b> from 12 leads. Low volume, much higher intent.</li><li>All of them said the same thing. <b>Proximity beats reach.</b> An audience that already knows you converts at a multiple of one that does not, and that is a budgeting decision rather than a marketing opinion.</li></ul></div>
+          <div class="dc-out"><div class="dc-res"><span>Warm leads</span><span class="v up">5% of a week</span></div><div class="dc-res"><span>Activations</span><span class="v up">2%+ of a week</span></div><div class="dc-res"><span>Recommendation</span><span class="v">2 scale, 2 hold</span></div></div>
         </article>
     </div>
 
@@ -1068,7 +1161,7 @@ img,svg,video{max-width:100%;height:auto}
           <div class="wk" id="weeks"></div>
           <div class="tiles" id="tiles"></div>
           <div style="margin-bottom:22px">
-            <div class="eyebrow nr" style="margin-bottom:12px">Revenue trend · 6 weeks</div>
+            <div class="eyebrow nr" style="margin-bottom:12px">Revenue trend · 8 weeks</div>
             <svg class="spark" id="spark" viewBox="0 0 600 86" preserveAspectRatio="none" aria-label="Revenue trend"></svg>
           </div>
           <div class="eyebrow nr" style="margin-bottom:12px">Initiative tracker · 8 workstreams</div>
@@ -1089,56 +1182,64 @@ img,svg,video{max-width:100%;height:auto}
     <!-- ===== R3 ===== -->
     <div class="panel rv" id="t2" role="tabpanel">
       <div class="diagram-wrap">
-        <svg viewBox="0 0 900 322" role="img" aria-label="PH-R3 engagement tracker architecture">
+        <svg viewBox="0 0 1000 342" role="img" aria-label="PH-R3 engagement tracker architecture">
           <style>
-            .n{fill:#141419;stroke:#22222B;stroke-width:1;rx:9}
-            .na{fill:#15142B;stroke:#7C6CFF;stroke-width:1;rx:9}
-            .ng{fill:#0F1E17;stroke:#1F5A3C;stroke-width:1;rx:9}
-            .nw{fill:#1E1913;stroke:#5A4520;stroke-width:1;rx:9}
-            .l{fill:#EDEDEA;font-family:'Inter',sans-serif;font-size:12px;font-weight:500}
-            .sb{fill:#8A8A95;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.05em}
-            .k{stroke:#4A4A56;stroke-width:1.2;fill:none}.ka{stroke:#7C6CFF;stroke-width:1.2;fill:none}
-            .sw{fill:#63636E;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.13em}
+            .n{fill:#141419;stroke:#2C2C36;stroke-width:1;rx:10}
+            .na{fill:#17162E;stroke:#7C6CFF;stroke-width:1.1;rx:10}
+            .nh{fill:#1C1A3A;stroke:#9E8DFF;stroke-width:1.6;rx:10}
+            .ng{fill:#0F1E17;stroke:#2A6B49;stroke-width:1;rx:10}
+            .l{fill:#EDEDEA;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500}
+            .sb{fill:#8A8A95;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.03em}
+            .sv{fill:#B9A5FF;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.03em}
+            .k{stroke:#3E3E48;stroke-width:1.2;fill:none}.ka{stroke:#7C6CFF;stroke-width:1.3;fill:none}
+            .sw{fill:#5E5E69;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.15em}
+            .bdg{fill:#9E8DFF;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.14em}
           </style>
-          <text class="sw" x="14" y="20">SOURCE</text>
-          <text class="sw" x="14" y="128">DERIVED EVERY REFRESH</text>
-          <text class="sw" x="14" y="240">NEVER OVERWRITTEN</text>
-          <line x1="0" y1="106" x2="900" y2="106" stroke="#1D1D25"/>
-          <line x1="0" y1="218" x2="900" y2="218" stroke="#1D1D25"/>
+          <line x1="0" y1="112" x2="1000" y2="112" stroke="#1D1D25"/>
+          <line x1="0" y1="236" x2="1000" y2="236" stroke="#1D1D25"/>
+          <text class="sw" x="18" y="22">SOURCE</text>
+          <text class="sw" x="18" y="134">DERIVED EVERY REFRESH</text>
+          <text class="sw" x="18" y="258">NEVER OVERWRITTEN</text>
 
-          <rect class="n" x="18" y="30" width="148" height="56"/><text class="l" x="32" y="54">Master Sheet</text><text class="sb" x="32" y="71">INDEXED BY UID</text>
-          <rect class="nw" x="200" y="30" width="172" height="56"/><text class="l" x="214" y="54">Inclusion filter</text><text class="sb" x="214" y="71">COACH · PAID ≥ JAN 26 · NEW/RENEWED</text>
-          <rect class="na" x="406" y="24" width="150" height="30"/><text class="l" x="420" y="43">Member tracker</text>
-          <rect class="na" x="406" y="62" width="150" height="30"/><text class="l" x="420" y="81">Sponsor tracker</text>
-          <rect class="n" x="590" y="30" width="164" height="56"/><text class="l" x="604" y="54">Scheduled refresh</text><text class="sb" x="604" y="71">10:00 · 15:00 · 18:30 + ON EDIT</text>
-          <rect class="ng" x="788" y="30" width="96" height="56"/><text class="l" x="802" y="54">Dashboard</text><text class="sb" x="802" y="71">CHAINED</text>
+          <rect class="n"  x="18"  y="34" width="150" height="58"/><text class="l" x="34" y="59">Master Sheet</text><text class="sb" x="34" y="77">INDEXED BY UID</text>
+          <rect class="n"  x="196" y="34" width="206" height="58"/><text class="l" x="212" y="59">Inclusion filter</text><text class="sb" x="212" y="77">COACH · PAID · NEW OR RENEWED</text>
+          <rect class="na" x="430" y="28" width="150" height="30"/><text class="l" x="446" y="48">Member tracker</text>
+          <rect class="na" x="430" y="68" width="150" height="30"/><text class="l" x="446" y="88">Sponsor tracker</text>
+          <rect class="n"  x="608" y="34" width="212" height="58"/><text class="l" x="624" y="59">Scheduled refresh</text><text class="sb" x="624" y="77">10:00 · 15:00 · 18:30 + ON EDIT</text>
+          <rect class="ng" x="848" y="34" width="134" height="58"/><text class="l" x="864" y="59">Dashboard</text><text class="sb" x="864" y="77">CHAINED</text>
 
-          <rect class="n" x="18" y="140" width="148" height="56"/><text class="l" x="32" y="164">Sessions done</text><text class="sb" x="32" y="181">COUNT PER MEMBER</text>
-          <rect class="na" x="200" y="140" width="172" height="56"/><text class="l" x="214" y="164">Touchpoint schedule</text><text class="sb" x="214" y="181">3M · 6M · 1YR THRESHOLDS</text>
-          <rect class="na" x="406" y="140" width="150" height="56"/><text class="l" x="420" y="164">Status engine</text><text class="sb" x="420" y="181">2-SESSION BUFFER</text>
-          <rect class="n" x="590" y="140" width="164" height="56"/><text class="l" x="604" y="164">On schedule / Pending</text><text class="sb" x="604" y="181">/ OVERDUE · PER TOUCHPOINT</text>
-          <rect class="ng" x="788" y="140" width="96" height="56"/><text class="l" x="802" y="164">4 rewards</text><text class="sb" x="802" y="181">≥3 · ≥12 SESS</text>
+          <text class="bdg" x="196" y="140">THE MECHANIC</text>
+          <rect class="n"  x="18"  y="152" width="150" height="58"/><text class="l" x="34" y="177">Sessions done</text><text class="sb" x="34" y="195">COUNT PER MEMBER</text>
+          <rect class="nh" x="196" y="152" width="206" height="58"/><text class="l" x="212" y="177">Touchpoint schedule</text><text class="sv" x="212" y="195">FIRES ON SESSION COUNT, NOT DATE</text>
+          <rect class="na" x="430" y="152" width="150" height="58"/><text class="l" x="446" y="177">Status engine</text><text class="sb" x="446" y="195">2-SESSION BUFFER</text>
+          <rect class="n"  x="608" y="152" width="212" height="58"/><text class="l" x="624" y="177">On track / Pending</text><text class="sb" x="624" y="195">/ OVERDUE, PER TOUCHPOINT</text>
+          <rect class="ng" x="848" y="152" width="134" height="58"/><text class="l" x="864" y="177">4 rewards</text><text class="sb" x="864" y="195">≥3 · ≥12 SESS</text>
 
-          <rect class="n" x="18" y="248" width="148" height="52"/><text class="l" x="32" y="270">Coordinator notes</text><text class="sb" x="32" y="287">SCOPE · CONTEXT</text>
-          <rect class="nw" x="200" y="248" width="172" height="52"/><text class="l" x="214" y="270">Manual store</text><text class="sb" x="214" y="287">HARVESTED BEFORE REBUILD</text>
-          <rect class="n" x="406" y="248" width="150" height="52"/><text class="l" x="420" y="270">Edit log</text><text class="sb" x="420" y="287">WHO CHANGED WHAT</text>
-          <rect class="na" x="590" y="248" width="294" height="52"/><text class="l" x="604" y="270">Unique referral link per member</text><text class="sb" x="604" y="287">?RNAME= &amp;RPHONE= &amp;COORD=  → ATTRIBUTION AT SOURCE</text>
+          <rect class="n"  x="18"  y="266" width="150" height="54"/><text class="l" x="34" y="290">Coordinator notes</text><text class="sb" x="34" y="307">SCOPE · CONTEXT</text>
+          <rect class="n"  x="196" y="266" width="206" height="54"/><text class="l" x="212" y="290">Manual store</text><text class="sb" x="212" y="307">HARVESTED BEFORE REBUILD</text>
+          <rect class="n"  x="430" y="266" width="150" height="54"/><text class="l" x="446" y="290">Edit log</text><text class="sb" x="446" y="307">WHO CHANGED WHAT</text>
+          <rect class="na" x="608" y="266" width="374" height="54"/><text class="l" x="624" y="290">Unique referral link per member</text><text class="sb" x="624" y="307">?RNAME &amp;RPHONE &amp;COORD → ATTRIBUTED AT SOURCE</text>
 
-          <path class="k" d="M166 58 L200 58" marker-end="url(#ar)"/>
-          <path class="k" d="M372 58 L406 44" marker-end="url(#ar)"/>
-          <path class="k" d="M372 58 L406 72" marker-end="url(#ar)"/>
-          <path class="ka" d="M556 58 L590 58" marker-end="url(#ar2)"/>
-          <path class="ka" d="M754 58 L788 58" marker-end="url(#ar2)"/>
-          <path class="k" d="M166 168 L200 168" marker-end="url(#ar)"/>
-          <path class="ka" d="M372 168 L406 168" marker-end="url(#ar2)"/>
-          <path class="ka" d="M556 168 L590 168" marker-end="url(#ar2)"/>
-          <path class="ka" d="M754 168 L788 168" marker-end="url(#ar2)"/>
-          <path class="k" d="M481 92 L481 140" marker-end="url(#ar)"/>
-          <path class="k" d="M166 274 L200 274" marker-end="url(#ar)"/>
-          <path class="k" d="M372 274 L406 274" marker-end="url(#ar)"/>
-          <path class="k" d="M286 248 L286 196" marker-end="url(#ar)" stroke-dasharray="4 4"/>
-          <path class="k" d="M737 248 L737 196" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+          <path class="k"  d="M168 63 L196 63" marker-end="url(#ar)"/>
+          <path class="k"  d="M402 63 L430 46" marker-end="url(#ar)"/>
+          <path class="k"  d="M402 63 L430 80" marker-end="url(#ar)"/>
+          <path class="ka" d="M580 63 L608 63" marker-end="url(#ar2)"/>
+          <path class="ka" d="M820 63 L848 63" marker-end="url(#ar2)"/>
+          <path class="k"  d="M168 181 L196 181" marker-end="url(#ar)"/>
+          <path class="ka" d="M402 181 L430 181" marker-end="url(#ar2)"/>
+          <path class="ka" d="M580 181 L608 181" marker-end="url(#ar2)"/>
+          <path class="ka" d="M820 181 L848 181" marker-end="url(#ar2)"/>
+          <path class="k"  d="M505 98 L505 152" marker-end="url(#ar)"/>
+          <path class="k"  d="M168 293 L196 293" marker-end="url(#ar)"/>
+          <path class="k"  d="M402 293 L430 293" marker-end="url(#ar)"/>
+          <path class="k"  d="M299 266 L299 210" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+          <path class="k"  d="M795 266 L795 210" marker-end="url(#ar)" stroke-dasharray="4 4"/>
         </svg>
+        <div class="dg-key"><span><i class="a"></i>Runs the engine</span><span><i class="b"></i>Supporting step</span><span><i class="c"></i>What comes out</span></div>
+        <div class="dg-gold">
+          <span class="tagn">The part worth stealing</span>
+          <p>Every engagement tracker I have seen fires touchpoints on a <b>calendar date</b>, so a member who books three sessions in a fortnight gets chased at the same time as one who books three in a year. R3 fires on <b>session count</b>, against thresholds set by protocol duration, with a two-session buffer separating <i>pending</i> from <i>overdue</i>. The schedule tracks how far along someone actually is rather than how long they have been on the list, so the follow-up lands when it is useful and the coordinator stops guessing.</p>
+        </div>
         <div class="dg-cap"><b>PH-R3 engagement tracker.</b> Two parallel trackers, member and sponsor, rebuilt in Apps Script over a 76-column layout: ten touchpoint blocks of six fields each. Touchpoints fire on <b>session count</b>, not calendar date, against thresholds set by protocol duration, with a two-session buffer separating <i>pending</i> from <i>overdue</i>. Every member gets a unique referral link with their coordinator in the query string, so attribution happens at the source rather than being reconstructed later.
         <br><br>The decisions I'd defend: refresh <b>never writes the manual columns</b>, because a coordinator's hand-typed note must survive a rebuild that fires mid-paste, so manual fields are harvested into a store first. The on-open auto-refresh was <b>removed after it threw "too many simultaneous invocations"</b>, and replaced by three fixed times plus a debounced on-edit trigger that coalesces to one dashboard refresh a minute later. It's namespaced to coexist with the existing scripts rather than replace them, and it refuses to write to a tab it doesn't recognise as its own.</div>
       </div>
@@ -1177,39 +1278,39 @@ img,svg,video{max-width:100%;height:auto}
     <!-- ===== GIFTS ===== -->
     <div class="panel rv" id="t3" role="tabpanel">
       <div class="diagram-wrap">
-        <svg viewBox="0 0 900 268" role="img" aria-label="GIFTS architecture">
+        <svg viewBox="0 0 1000 262" role="img" aria-label="GIFTS architecture">
           <style>
-            .g{fill:#141419;stroke:#22222B;stroke-width:1;rx:9}
-            .ga{fill:#15142B;stroke:#7C6CFF;stroke-width:1;rx:9}
-            .gg{fill:#0F1E17;stroke:#1F5A3C;stroke-width:1;rx:9}
-            .gw{fill:#1E1913;stroke:#5A4520;stroke-width:1;rx:9}
-            .gl{fill:#EDEDEA;font-family:'Inter',sans-serif;font-size:12px;font-weight:500}
-            .gs{fill:#8A8A95;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.05em}
-            .gk{stroke:#4A4A56;stroke-width:1.2;fill:none}.gka{stroke:#7C6CFF;stroke-width:1.2;fill:none}
-            .gw2{fill:#63636E;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.13em}
+            .g{fill:#141419;stroke:#2C2C36;stroke-width:1;rx:10}
+            .ga{fill:#17162E;stroke:#7C6CFF;stroke-width:1.1;rx:10}
+            .gg{fill:#0F1E17;stroke:#2A6B49;stroke-width:1;rx:10}
+            .gl{fill:#EDEDEA;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500}
+            .gs{fill:#8A8A95;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.03em}
+            .gk{stroke:#3E3E48;stroke-width:1.2;fill:none}.gka{stroke:#7C6CFF;stroke-width:1.3;fill:none}
+            .gw2{fill:#5E5E69;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.15em}
           </style>
-          <text class="gw2" x="14" y="20">STACK</text>
-          <text class="gw2" x="14" y="148">WHAT IT DOES</text>
-          <line x1="0" y1="126" x2="900" y2="126" stroke="#1D1D25"/>
+          <line x1="0" y1="124" x2="1000" y2="124" stroke="#1D1D25"/>
+          <text class="gw2" x="18" y="22">STACK</text>
+          <text class="gw2" x="18" y="146">WHAT IT DOES</text>
 
-          <rect class="ga" x="18" y="34" width="176" height="60"/><text class="gl" x="34" y="58">One HTML file</text><text class="gs" x="34" y="75">NO FRAMEWORK · NO BUILD STEP</text>
-          <rect class="ga" x="248" y="34" width="176" height="60"/><text class="gl" x="264" y="58">Apps Script web app</text><text class="gs" x="264" y="75">TOKEN AUTH</text>
-          <rect class="gg" x="478" y="34" width="164" height="60"/><text class="gl" x="494" y="58">Google Sheet</text><text class="gs" x="494" y="75">ONE LEDGER PER PROFILE</text>
-          <rect class="gw" x="696" y="34" width="188" height="60"/><text class="gl" x="712" y="58">Demo fallback</text><text class="gs" x="712" y="75">MOCK DATA IF NO BACKEND</text>
+          <rect class="ga" x="18"  y="34" width="196" height="60"/><text class="gl" x="34"  y="59">One HTML file</text><text class="gs" x="34"  y="77">NO FRAMEWORK · NO BUILD STEP</text>
+          <rect class="ga" x="244" y="34" width="196" height="60"/><text class="gl" x="260" y="59">Apps Script web app</text><text class="gs" x="260" y="77">TOKEN AUTH</text>
+          <rect class="gg" x="470" y="34" width="196" height="60"/><text class="gl" x="486" y="59">Google Sheet</text><text class="gs" x="486" y="77">ONE LEDGER PER PROFILE</text>
+          <rect class="g"  x="696" y="34" width="196" height="60"/><text class="gl" x="712" y="59">Demo fallback</text><text class="gs" x="712" y="77">MOCK DATA IF NO BACKEND</text>
 
-          <rect class="g" x="18" y="168" width="200" height="60"/><text class="gl" x="34" y="192">Dashboard</text><text class="gs" x="34" y="209">7 KPIS · CARD UTILISATION</text>
-          <rect class="g" x="248" y="168" width="176" height="60"/><text class="gl" x="264" y="192">Add / edit ledger</text><text class="gs" x="264" y="209">TYPE · ACCOUNT · CATEGORY</text>
-          <rect class="g" x="452" y="168" width="190" height="60"/><text class="gl" x="468" y="192">Statements</text><text class="gs" x="468" y="209">FILTER → PDF · CSV</text>
-          <rect class="ga" x="672" y="168" width="212" height="60"/><text class="gl" x="688" y="192">GARV, the assistant</text><text class="gs" x="688" y="209">CONTEXT TIPS · SPEECH SYNTHESIS</text>
+          <rect class="g"  x="18"  y="168" width="196" height="60"/><text class="gl" x="34"  y="193">Dashboard</text><text class="gs" x="34"  y="211">7 KPIS · CARD UTILISATION</text>
+          <rect class="g"  x="244" y="168" width="196" height="60"/><text class="gl" x="260" y="193">Add / edit ledger</text><text class="gs" x="260" y="211">TYPE · ACCOUNT · CATEGORY</text>
+          <rect class="g"  x="470" y="168" width="196" height="60"/><text class="gl" x="486" y="193">Statements</text><text class="gs" x="486" y="211">FILTER → PDF · CSV</text>
+          <rect class="ga" x="696" y="168" width="196" height="60"/><text class="gl" x="712" y="193">GARV, the assistant</text><text class="gs" x="712" y="211">CONTEXT TIPS · SPEECH</text>
 
-          <path class="gka" d="M194 64 L248 64" marker-end="url(#ar2)"/>
-          <path class="gka" d="M424 64 L478 64" marker-end="url(#ar2)"/>
-          <path class="gk" d="M642 64 L696 64" marker-end="url(#ar)" stroke-dasharray="4 4"/>
-          <path class="gk" d="M106 94 L106 168" marker-end="url(#ar)"/>
-          <path class="gk" d="M336 94 L336 168" marker-end="url(#ar)"/>
-          <path class="gk" d="M547 94 L547 168" marker-end="url(#ar)"/>
-          <path class="gk" d="M778 94 L778 168" marker-end="url(#ar)"/>
+          <path class="gka" d="M214 64 L244 64" marker-end="url(#ar2)"/>
+          <path class="gka" d="M440 64 L470 64" marker-end="url(#ar2)"/>
+          <path class="gk"  d="M666 64 L696 64" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+          <path class="gk"  d="M116 94 L116 168" marker-end="url(#ar)"/>
+          <path class="gk"  d="M342 94 L342 168" marker-end="url(#ar)"/>
+          <path class="gk"  d="M568 94 L568 168" marker-end="url(#ar)"/>
+          <path class="gk"  d="M794 94 L794 168" marker-end="url(#ar)"/>
         </svg>
+        <div class="dg-key"><span><i class="a"></i>Runs the app</span><span><i class="b"></i>Supporting step</span><span><i class="c"></i>Where the data lives</span></div>
         <div class="dg-cap"><b>GIFTS, a personal finance app I built and sell.</b> One HTML file, no framework, no build step, talking to a Google Apps Script backend with a separate Sheet per profile. Seven KPIs, credit utilisation banded at 30% and 70%, a statements view that filters and exports to branded PDF or CSV.
         <br><br>Two decisions I like. The app checks whether its API URL points at Apps Script, and if it doesn't, it quietly swaps to mock data, so the whole thing demos with no backend at all. And GARV, the assistant, isn't a chatbot. It watches which view you're on, says something useful, and speaks it out loud through the browser's speech synthesis. Fourteen day trial, then ₹199 a month or ₹1,499 a year.</div>
       </div>
@@ -1227,18 +1328,46 @@ img,svg,video{max-width:100%;height:auto}
               </div>
               <div class="g-div"></div>
               <div style="font-size:11.5px;color:#6B6B6B">Demo profile</div>
+              <div class="g-nav" id="gNav">
+                <button data-v="dash" class="on">Dashboard</button>
+                <button data-v="stmt">Statements</button>
+                <button data-v="trend">Trend</button>
+              </div>
               <div class="g-months" id="gMonths"></div>
             </div>
             <div class="g-body">
-              <div class="g-kpis" id="gKpis"></div>
-              <div class="g-cols">
+              <div class="g-view on" id="v-dash">
+                <div class="g-kpis" id="gKpis"></div>
+                <div class="g-cols">
+                  <div class="g-card">
+                    <div class="g-h">Card health</div>
+                    <table class="g-tbl"><thead><tr><th>Card</th><th class="r">Outstanding</th><th class="r">Limit</th><th class="r">Util</th></tr></thead><tbody id="gCards"></tbody></table>
+                  </div>
+                  <div class="g-card">
+                    <div class="g-h">Where it went</div>
+                    <div class="g-bars" id="gSpend"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="g-view" id="v-stmt">
                 <div class="g-card">
-                  <div class="g-h">Card health</div>
-                  <table class="g-tbl"><thead><tr><th>Card</th><th class="r">Outstanding</th><th class="r">Limit</th><th class="r">Util</th></tr></thead><tbody id="gCards"></tbody></table>
+                  <div class="g-h">Statement</div>
+                  <div class="g-toolbar" id="gCats"></div>
+                  <table class="g-tbl"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th class="r">Amount</th></tr></thead><tbody id="gTxn"></tbody></table>
+                  <div class="g-foot" id="gFoot"></div>
+                </div>
+              </div>
+
+              <div class="g-view" id="v-trend">
+                <div class="g-card">
+                  <div class="g-h">Three months, side by side</div>
+                  <div class="g-trend" id="gTrend"></div>
+                  <div class="g-lg" style="margin-top:14px"><span><i style="background:#0A0A0A"></i>Income</span><span><i style="background:#FF6A00"></i>Expense</span><span><i style="background:#FFC400"></i>Net saved</span></div>
                 </div>
                 <div class="g-card">
-                  <div class="g-h">Where it went</div>
-                  <div class="g-bars" id="gSpend"></div>
+                  <div class="g-h">Net worth</div>
+                  <div class="g-bars" id="gNW"></div>
                 </div>
               </div>
             </div>
@@ -1249,7 +1378,7 @@ img,svg,video{max-width:100%;height:auto}
           </div>
         </div>
       </div>
-      <p class="dg-cap" style="border:0;padding-top:14px">A cut-down build of the real dashboard, same tokens and the same KPI logic, running on invented numbers. The full app adds add/edit, statement filtering, PDF and CSV export, and GARV speaking out loud. <b>Card utilisation bands at 30% and 70%</b>, which is the one number I check first.</p>
+      <p class="dg-cap" style="border:0;padding-top:14px">A cut-down build of the real app, same tokens and the same maths, running on invented numbers. Three views are live here: the dashboard, a statement you can filter by category and export to CSV, and a three-month trend. The paid build adds add and edit, PDF export with letterhead, and GARV speaking out loud. <b>Card utilisation bands at 30% and 70%</b>, which is the one number I check first.</p>
     </div>
   </div>
 </section>
@@ -1261,7 +1390,7 @@ img,svg,video{max-width:100%;height:auto}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow">The journey</div>
-      <h2><span class="grad">Five</span> years, <span class="grad">Three</span> challenges, <span class="grad">One</span> job description</h2>
+      <h2><span class="liq">Five</span> years, <span class="liq">Three</span> challenges, <span class="liq">One</span> job description</h2>
       <p class="lead">The titles changed. The job didn't.</p>
     </div>
 
@@ -1312,7 +1441,7 @@ img,svg,video{max-width:100%;height:auto}
           <h3>Founder's Office</h3>
           <div class="co">Praan Health</div>
           <p>R3, Member Experience and Community. Reported to the founders.</p>
-          <div class="rm-chips"><span class="chip hl">₹30L+ drive</span><span class="chip hl">₹3L+ peak week</span></div>
+          <div class="rm-chips"><span class="chip hl">25% of a month</span><span class="chip hl">15% of a week</span></div>
         </div>
         <div class="rm-node"><svg class="rm-ring" viewBox="0 0 72 72" aria-hidden="true"><rect class="rk" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="fl" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/><rect class="sp" x="4" y="4" width="64" height="64" rx="19" pathLength="100"/></svg><button class="rm-badge" data-i="3" aria-label="Praan Health" title="Praan Health" aria-pressed="false">
           <b>P</b>
@@ -1370,7 +1499,7 @@ img,svg,video{max-width:100%;height:auto}
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h6v6M10 2 3 9"/></svg>
             </a>
           </div>
-          <ul><li>Built <b>Project R3VOLUTION</b>, a four-channel referral engine. Best week was <b>₹3L+</b>.</li><li>Designed and ran a renewal drive that closed <b>₹30L+</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b> and held <b>92% SOP compliance</b>.</li></ul>
+          <ul><li>Built <b>Project R3VOLUTION</b>, a four-channel referral engine. Best week was <b>15% of that week's revenue</b>.</li><li>Designed and ran a renewal drive that closed <b>25% of that month's revenue</b>.</li><li>Scaled the WhatsApp community <b>500 → 2,500+</b> across 5 communities and 21 groups.</li><li>Stood up MX governance across <b>7 workstreams</b> and held <b>92% SOP compliance</b>.</li></ul>
         </div>
     </div>
   </div>
@@ -1387,7 +1516,7 @@ img,svg,video{max-width:100%;height:auto}
       <div class="final-logo rv"><img src="logo.png" alt="Gourav Thadani"></div>
       <div class="final-copy">
         <div class="eyebrow rv">The unowned problem</div>
-        <h2 class="rv">Every company has one.<br><span class="grad">What's yours?</span></h2>
+        <h2 class="rv">Every company has one.<br><span class="liq">What's yours?</span></h2>
         <p class="rv">Everything on this page started in the same place. Something falling between two teams with nobody's name on it, until someone finally handed it over. If you've got one of those, I'd like to hear about it.</p>
         <div class="final-logo-m rv"><img src="logo.png" alt="Gourav Thadani"></div>
         <div class="rv">
@@ -1483,8 +1612,8 @@ if(!reduce && mq('(pointer:fine)')){
       if(off>n/2) off-=n;
       var narrow=window.innerWidth<=600;
       var far=Math.abs(off)>1;
-      var x=off*62, sc=off===0?1:0.84, rot=off*-13, op=off===0?1:(far?0:0.5);
-      if(far){ x=off>0?115:-115; sc=0.7; }
+      var x=off*45, sc=off===0?1:0.84, rot=off*-13, op=off===0?1:(far?0:0.5);
+      if(far){ x=off>0?84:-84; sc=0.7; }
       if(narrow && off!==0){ x=off>0?108:-108; op=0; }   // phones: show the active card only
       if(narrow){ rot=0; }
       c.style.transform='translateX(calc(-50% + '+x+'%)) scale('+sc+') rotateY('+rot+'deg)';
@@ -1676,47 +1805,65 @@ function inr(v){
 /* ============================================================
    DEMO 2 · WBR
    ============================================================ */
-var WEEKS=['W22','W23','W24','W25','W26','W27'];
-var REV=[186500,214000,197000,248000,276500,311190];
-var REF=[28,33,31,39,44,52];
-var SOP=[86,89,90,91,92,92];
-var COMM=[1180,1420,1660,1975,2240,2510];
+var WEEKS =['W22','W23','W24','W25','W26','W27','W28','W29'];
+/* ISO week 22 lands in the last days of May, 23 to 26 sit inside June,
+   27 onward in July. Grouping the toggles by month is how a founder
+   actually asks for it: "how did July look", not "how did W29 look". */
+var MONTHS=['May','June','June','June','June','July','July','July'];
+var REV=[186500,214000,197000,248000,276500,311190,289400,356800];
+var REF=[28,33,31,39,44,52,47,63];
+var SOP=[86,89,90,91,92,92,94,93];
+var COMM=[1180,1420,1660,1975,2240,2510,2762,3040];
 var INITS=[
-  {n:'R3 referral engine',       u:'k', s:[86,102,95,121,144,168],             t:140},
-  {n:'WhatsApp community',       u:'',  s:[1180,1420,1660,1975,2240,2510],     t:2200},
-  {n:'Welcome kit dispatch',     u:'',  s:[22,31,44,58,79,100],                t:90},
-  {n:'Digital badges (Phase 1)', u:'',  s:[0,0,2,6,11,18],                     t:24},
-  {n:'MX governance & SOP',      u:'%', s:[86,89,90,91,92,92],                 t:92},
-  {n:'Renewal drive',            u:'L', s:[2.4,5.1,8.6,15.2,22.4,30.6],        t:28},
-  {n:'Warm leads reachout',      u:'k', s:[0,12,28,44,72,110],                 t:100},
-  {n:'Offline activations',      u:'',  s:[0,3,5,7,9,12],                      t:15}
+  {n:'R3 referral engine',       u:'k', s:[86,102,95,121,144,168,159,191],          t:140},
+  {n:'WhatsApp community',       u:'',  s:[1180,1420,1660,1975,2240,2510,2762,3040],t:2200},
+  {n:'Welcome kit dispatch',     u:'',  s:[22,31,44,58,79,100,118,141],             t:90},
+  {n:'Digital badges (Phase 1)', u:'',  s:[0,0,2,6,11,18,21,26],                    t:24},
+  {n:'MX governance & SOP',      u:'%', s:[86,89,90,91,92,92,94,93],                t:92},
+  {n:'Renewal drive',            u:'L', s:[2.4,5.1,8.6,15.2,22.4,30.6,34.1,41.8],   t:28},
+  {n:'Warm leads reachout',      u:'k', s:[0,12,28,44,72,110,96,138],               t:100},
+  {n:'Offline activations',      u:'',  s:[0,3,5,7,9,12,11,16],                     t:15}
 ];
-var cur=5;
+var cur=WEEKS.length-1;
 var weeksEl=document.getElementById('weeks');
-WEEKS.forEach(function(w,i){
-  var b=document.createElement('button'); b.textContent=w; if(i===cur) b.className='on';
-  b.addEventListener('click',function(){
-    cur=i;
-    weeksEl.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
-    b.classList.add('on'); render(); drawSpark();
+(function buildWeeks(){
+  var g=null,last=null;
+  WEEKS.forEach(function(w,i){
+    if(MONTHS[i]!==last){
+      last=MONTHS[i];
+      g=document.createElement('div'); g.className='wkg';
+      var m=document.createElement('div'); m.className='wkm'; m.textContent=last;
+      var row=document.createElement('div'); row.className='wkb';
+      g.appendChild(m); g.appendChild(row); weeksEl.appendChild(g);
+    }
+    var b=document.createElement('button'); b.textContent=w; if(i===cur) b.className='on';
+    b.addEventListener('click',function(){
+      cur=i;
+      weeksEl.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); render(); drawSpark();
+    });
+    g.lastChild.appendChild(b);
   });
-  weeksEl.appendChild(b);
-});
+})();
 function dTag(now,prev,inv){
-  if(prev===undefined||prev===null) return '<div class="td fl">no prior week</div>';
+  if(prev===undefined||prev===null) return '<div class="td fl">first week</div>';
   var d=now-prev;
-  if(Math.abs(d)<1e-4) return '<div class="td fl">→ flat WoW</div>';
+  if(Math.abs(d)<1e-4) return '<div class="td fl">→ flat</div>';
   var pct=prev!==0?Math.round(d/Math.abs(prev)*100):100;
   var good=inv?d<0:d>0;
-  return '<div class="td '+(good?'up':'dn')+'">'+(d>0?'▲':'▼')+' '+Math.abs(pct)+'% WoW</div>';
+  return '<div class="td '+(good?'up':'dn')+'">'+(d>0?'▲':'▼')+' '+Math.abs(pct)+'%</div>';
+}
+function tile(label,shown,now,prev){
+  return '<div class="tile"><div class="tk">'+label+'</div><div class="trow">'+
+         '<div class="tv">'+shown+'</div>'+dTag(now,prev)+'</div></div>';
 }
 function render(){
   var p=cur-1;
   document.getElementById('tiles').innerHTML=
-    '<div class="tile"><div class="tk">Revenue · week</div><div class="tv">'+inr(REV[cur])+'</div>'+dTag(REV[cur],p>=0?REV[p]:null)+'</div>'+
-    '<div class="tile"><div class="tk">Referral conversions</div><div class="tv">'+REF[cur]+'</div>'+dTag(REF[cur],p>=0?REF[p]:null)+'</div>'+
-    '<div class="tile"><div class="tk">SOP compliance</div><div class="tv">'+SOP[cur]+'%</div>'+dTag(SOP[cur],p>=0?SOP[p]:null)+'</div>'+
-    '<div class="tile"><div class="tk">Community members</div><div class="tv">'+COMM[cur].toLocaleString('en-IN')+'</div>'+dTag(COMM[cur],p>=0?COMM[p]:null)+'</div>';
+    tile('Revenue · week',   inr(REV[cur]),                    REV[cur],  p>=0?REV[p] :null)+
+    tile('Referral conversions', REF[cur],                     REF[cur],  p>=0?REF[p] :null)+
+    tile('SOP compliance',   SOP[cur]+'%',                     SOP[cur],  p>=0?SOP[p] :null)+
+    tile('Community members',COMM[cur].toLocaleString('en-IN'),COMM[cur], p>=0?COMM[p]:null);
   document.getElementById('inits').innerHTML=INITS.map(function(it){
     var v=it.s[cur], r=v/it.t;
     var st=r>=1?'g':r>=0.8?'a':'r', lb=r>=1?'On track':r>=0.8?'At risk':'Behind';
@@ -1950,7 +2097,44 @@ render(); drawSpark();
             cards:{'HDFC Swiggy':28400,'HSBC Live+':4100,'IDFC First':800},
             spend:[['Rent',86000],['Food',34700],['Travel',16900],['Health',24800],['Other',52500]]}
   };
-  var order=['Jun','Jul','Aug'], cur='Aug';
+  var order=['Jun','Jul','Aug'], cur='Aug', view='dash', cat='All';
+
+  /* Statement rows. The real app reads these from the Sheet; here they are
+     invented, but the shape is identical, which is why the same filter,
+     total and CSV export code runs unchanged. */
+  var TXN={
+    'Jun':[['02 Jun','Salary credit','Income','HDFC Savings',412000],
+           ['03 Jun','Rent, June','Rent','HDFC Savings',-86000],
+           ['07 Jun','Groceries, Blinkit','Food','HDFC Swiggy',-8400],
+           ['09 Jun','SIP, index fund','Invested','HDFC Savings',-96000],
+           ['12 Jun','Flight, BLR to DEL','Travel','HSBC Live+',-11200],
+           ['15 Jun','Dining out','Food','HDFC Swiggy',-6300],
+           ['18 Jun','Health insurance','Health','HDFC Savings',-22400],
+           ['21 Jun','Cab and metro','Travel','IDFC First',-3900],
+           ['26 Jun','Eating out, weekend','Food','HDFC Swiggy',-5100],
+           ['29 Jun','Phone and internet','Other','HDFC Savings',-2800]],
+    'Jul':[['02 Jul','Salary credit','Income','HDFC Savings',412000],
+           ['03 Jul','Rent, July','Rent','HDFC Savings',-86000],
+           ['05 Jul','Trip, Goa booking','Travel','HSBC Live+',-31400],
+           ['08 Jul','Groceries, Zepto','Food','HDFC Swiggy',-9700],
+           ['11 Jul','SIP, index fund','Invested','HDFC Savings',-72000],
+           ['14 Jul','Restaurant, birthday','Food','HDFC Swiggy',-14600],
+           ['17 Jul','Dentist','Health','IDFC First',-9600],
+           ['20 Jul','Cab, airport runs','Travel','IDFC First',-4300],
+           ['24 Jul','Home appliance','Other','HSBC Live+',-19400],
+           ['28 Jul','Subscriptions','Other','HDFC Swiggy',-3100]],
+    'Aug':[['01 Aug','Salary credit','Income','HDFC Savings',412000],
+           ['01 Aug','Freelance invoice','Income','HDFC Savings',56000],
+           ['03 Aug','Rent, August','Rent','HDFC Savings',-86000],
+           ['06 Aug','Groceries','Food','HDFC Swiggy',-7900],
+           ['09 Aug','SIP, index fund','Invested','HDFC Savings',-128000],
+           ['12 Aug','Annual health check','Health','HDFC Savings',-24800],
+           ['15 Aug','Train, weekend trip','Travel','IDFC First',-5400],
+           ['19 Aug','Dining out','Food','HDFC Swiggy',-8300],
+           ['23 Aug','Cab and fuel','Travel','HDFC Swiggy',-6200],
+           ['27 Aug','Subscriptions','Other','HDFC Swiggy',-2900]]
+  };
+  var CATS=['All','Income','Rent','Food','Travel','Health','Invested','Other'];
 
   document.getElementById('gMonths').innerHTML=order.map(function(m){
     return '<button data-m="'+m+'"'+(m===cur?' class="on"':'')+'>'+m+'</button>';
@@ -1986,7 +2170,86 @@ render(); drawSpark();
     document.getElementById('gSpend').innerHTML=d.spend.map(function(x){
       return '<div class="g-bar"><span>'+x[0]+'</span><i style="width:'+(x[1]/mx*100).toFixed(1)+'%"></i><b>'+money(x[1])+'</b></div>';
     }).join('');
-    animate();
+    renderStmt(); renderTrend();
+    if(view==='dash') animate();
+  }
+
+  /* ---- view switch ---- */
+  var navEl=document.getElementById('gNav');
+  navEl.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    view=b.dataset.v;
+    navEl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    ['dash','stmt','trend'].forEach(function(v){
+      document.getElementById('v-'+v).classList.toggle('on',v===view);
+    });
+    render();
+    document.getElementById('gCapTxt').textContent=
+      view==='stmt' ? 'Filter by category, then export. The real app writes the same rows to a branded PDF or a CSV your accountant can open.'
+    : view==='trend'? 'Three months next to each other. The gap between the black bar and the orange one is the only line that matters.'
+    : 'This is your money at a glance. Change the month up top and I recompute income, expense, net worth and card health.';
+  });
+
+  /* ---- statements ---- */
+  function money0(v){ return (v<0?'-':'')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN'); }
+  function renderStmt(){
+    document.getElementById('gCats').innerHTML=
+      CATS.map(function(c){ return '<button class="g-chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'; }).join('')+
+      '<div class="g-exp"><button id="gCsv">Export CSV</button><button class="alt" id="gPdf">Export PDF</button></div>';
+
+    var rows=TXN[cur].filter(function(r){ return cat==='All'||r[2]===cat; });
+    var body=document.getElementById('gTxn');
+    if(!rows.length){ body.innerHTML='<tr><td colspan="5"><div class="g-empty">Nothing in this category for '+cur+'.</div></td></tr>'; }
+    else body.innerHTML=rows.map(function(r){
+      return '<tr><td style="white-space:nowrap">'+r[0]+'</td><td>'+r[1]+'</td>'+
+             '<td><span class="g-cat">'+r[2]+'</span></td><td style="color:#6B6B6B">'+r[3]+'</td>'+
+             '<td class="r"><span class="g-amt '+(r[4]>0?'pos':'neg')+'">'+money0(r[4])+'</span></td></tr>';
+    }).join('');
+
+    var inc=0,out=0;
+    rows.forEach(function(r){ if(r[4]>0) inc+=r[4]; else out+=-r[4]; });
+    document.getElementById('gFoot').innerHTML=
+      '<span>'+rows.length+' row'+(rows.length===1?'':'s')+' · '+cat+' · '+cur+'</span>'+
+      '<span>In '+money(inc)+' &nbsp;·&nbsp; Out '+money(out)+' &nbsp;·&nbsp; Net '+money0(inc-out)+'</span>';
+
+    document.getElementById('gCsv').addEventListener('click',function(){
+      var csv=['Date,Description,Category,Account,Amount'].concat(rows.map(function(r){
+        return [r[0],'"'+r[1]+'"',r[2],'"'+r[3]+'"',r[4]].join(',');
+      })).join('\n');
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+      a.download='GIFTS-'+cur+'-'+cat.toLowerCase()+'.csv'; a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById('gCapTxt').textContent='Downloaded. Same file the real app produces, minus the branding header.';
+    });
+    document.getElementById('gPdf').addEventListener('click',function(){
+      document.getElementById('gCapTxt').textContent='PDF export is in the paid build: same rows, letterhead, running balance. The CSV works right here.';
+    });
+  }
+  document.getElementById('gCats').addEventListener('click',function(e){
+    var b=e.target.closest('.g-chip'); if(!b) return;
+    cat=b.dataset.c; renderStmt();
+  });
+
+  /* ---- trend ---- */
+  function renderTrend(){
+    var mx=0;
+    order.forEach(function(m){ mx=Math.max(mx,M[m].income,M[m].expense); });
+    document.getElementById('gTrend').innerHTML=order.map(function(m){
+      var d=M[m], net=d.income-d.expense, h=function(v){return Math.max(4,(v/mx)*118).toFixed(0);};
+      return '<div class="g-tcol'+(m===cur?' cur':'')+'">'+
+        '<div class="g-tbars"><i class="b-inc" style="height:'+h(d.income)+'px"></i>'+
+        '<i class="b-exp" style="height:'+h(d.expense)+'px"></i>'+
+        '<i class="b-sav" style="height:'+h(net)+'px"></i></div>'+
+        '<div class="g-tm">'+m+'</div>'+
+        '<div class="g-tv">saved '+money(net)+'</div>'+
+        '<div class="g-tv">'+pct(net/d.income)+' of income</div></div>';
+    }).join('');
+    var mw=Math.max.apply(null,order.map(function(m){return M[m].netWorth;}));
+    document.getElementById('gNW').innerHTML=order.map(function(m){
+      return '<div class="g-bar"><span>'+m+'</span><i style="width:'+(M[m].netWorth/mw*100).toFixed(1)+'%'+
+             ';background:'+(m===cur?'#FF6A00':'#0A0A0A')+'"></i><b>'+money(M[m].netWorth)+'</b></div>';
+    }).join('');
   }
 
   document.getElementById('gMonths').addEventListener('click',function(e){
